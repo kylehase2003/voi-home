@@ -28,7 +28,7 @@ const ServiceCard = ({ service, compact = false }: ServiceCardProps) => {
             src={service.image}
             alt={content.name}
             loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+            className="w-full h-full object-cover grayscale transition-[transform,filter] duration-700 group-hover:scale-[1.04] group-hover:grayscale-0"
           />
         </div>
       </Link>

@@ -1,13 +1,18 @@
-import scrollerSkylineTower from "@/assets/photos/scroller-skyline-tower.webp";
-import scrollerBosphorusFerry from "@/assets/photos/scroller-bosphorus-ferry.webp";
-import scrollerHillsideHomes from "@/assets/photos/scroller-hillside-homes.webp";
-import scrollerBosphorusBridge from "@/assets/photos/scroller-bosphorus-bridge.webp";
-import scrollerPeraFacades from "@/assets/photos/scroller-pera-facades.webp";
-import scrollerTurret from "@/assets/photos/scroller-turret.webp";
+import sisli from "@/assets/photos/districts/sisli.webp";
+import uskudar from "@/assets/photos/districts/uskudar.webp";
+import beykoz from "@/assets/photos/districts/beykoz.webp";
+import sariyer from "@/assets/photos/districts/sariyer.webp";
+import beyoglu from "@/assets/photos/districts/beyoglu.webp";
+import kadikoy from "@/assets/photos/districts/kadikoy.webp";
+import besiktas from "@/assets/photos/districts/besiktas.webp";
+import fatih from "@/assets/photos/districts/fatih.webp";
+import atasehir from "@/assets/photos/districts/atasehir.webp";
 
 // Municipality cards for the homepage photo strip. Each card links to
 // /blog/<blogSlug>, so a published blog post with that exact slug must exist
-// in the dashboard for the link to resolve.
+// in the dashboard for the link to resolve. Photos (Unsplash) are chosen to
+// show each district itself: İstiklal for Beyoğlu, Anadoluhisarı for Beykoz,
+// Bebek for Beşiktaş and so on.
 export interface Municipality {
   blogSlug: string;
   image: string;
@@ -15,10 +20,13 @@ export interface Municipality {
 }
 
 export const MUNICIPALITIES: Municipality[] = [
-  { blogSlug: "sisli", image: scrollerSkylineTower, name: { en: "Şişli", ar: "شيشلي", ru: "Шишли" } },
-  { blogSlug: "uskudar", image: scrollerBosphorusFerry, name: { en: "Üsküdar", ar: "أوسكودار", ru: "Ускюдар" } },
-  { blogSlug: "beykoz", image: scrollerHillsideHomes, name: { en: "Beykoz", ar: "بيكوز", ru: "Бейкоз" } },
-  { blogSlug: "sariyer", image: scrollerBosphorusBridge, name: { en: "Sarıyer", ar: "صاريير", ru: "Сарыер" } },
-  { blogSlug: "beyoglu", image: scrollerPeraFacades, name: { en: "Beyoğlu", ar: "بيوغلو", ru: "Бейоглу" } },
-  { blogSlug: "kadikoy", image: scrollerTurret, name: { en: "Kadıköy", ar: "قاضي كوي", ru: "Кадыкёй" } },
+  { blogSlug: "besiktas", image: besiktas, name: { en: "Beşiktaş", ar: "بشكتاش", ru: "Бешикташ" } },
+  { blogSlug: "sariyer", image: sariyer, name: { en: "Sarıyer", ar: "صاريير", ru: "Сарыер" } },
+  { blogSlug: "beyoglu", image: beyoglu, name: { en: "Beyoğlu", ar: "بيوغلو", ru: "Бейоглу" } },
+  { blogSlug: "sisli", image: sisli, name: { en: "Şişli", ar: "شيشلي", ru: "Шишли" } },
+  { blogSlug: "fatih", image: fatih, name: { en: "Fatih", ar: "الفاتح", ru: "Фатих" } },
+  { blogSlug: "uskudar", image: uskudar, name: { en: "Üsküdar", ar: "أوسكودار", ru: "Ускюдар" } },
+  { blogSlug: "kadikoy", image: kadikoy, name: { en: "Kadıköy", ar: "قاضي كوي", ru: "Кадыкёй" } },
+  { blogSlug: "beykoz", image: beykoz, name: { en: "Beykoz", ar: "بيكوز", ru: "Бейкоз" } },
+  { blogSlug: "atasehir", image: atasehir, name: { en: "Ataşehir", ar: "أتاشهير", ru: "Аташехир" } },
 ];

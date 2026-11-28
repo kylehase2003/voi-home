@@ -8,6 +8,7 @@ import RevealOnScroll from "@/components/RevealOnScroll";
 import ServiceCard from "@/components/services/ServiceCard";
 import ServicesCta from "@/components/services/ServicesCta";
 import FaqTeaser from "@/components/faq/FaqTeaser";
+import CitizenshipBanner from "@/components/citizenship/CitizenshipBanner";
 import { Button } from "@/components/ui/button";
 import { SERVICES, getServiceContent } from "@/data/services";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -98,6 +99,9 @@ const Services = () => {
           </div>
         </section>
 
+        <div className="mx-auto max-w-6xl px-6 pb-16 md:pb-24">
+          <CitizenshipBanner />
+        </div>
         <FaqTeaser />
 
         <ServicesCta />

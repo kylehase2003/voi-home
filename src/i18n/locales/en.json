@@ -65,7 +65,8 @@
     "ourTeam": "Our Team",
     "admin": "Admin",
     "services": "Services",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "citizenship": "Turkish citizenship"
   },
   "hero": {
     "eyebrow": "Boutique real estate · Istanbul & Bodrum",
@@ -86,7 +87,9 @@
     "minPrice": "Min Price",
     "maxPrice": "Max Price",
     "search": "Search",
-    "scroll": "Scroll"
+    "scroll": "Scroll",
+    "freeConsultation": "Free consultation on WhatsApp",
+    "freeConsultationShort": "Free consultation"
   },
   "propertyTypes": {
     "apartment": "Apartment",
@@ -372,7 +375,11 @@
       "tips": "Tips",
       "district-guide": "District guide"
     },
-    "readMoreAbout": "Read more about"
+    "readMoreAbout": "Read more about",
+    "sections": {
+      "articles": "Articles and guides",
+      "news": "Market news"
+    }
   },
   "privacy": {
     "title": "Privacy Policy",

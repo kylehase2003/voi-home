@@ -1,6 +1,7 @@
+import { whatsappLink } from "@/lib/whatsapp";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Menu, Globe, Home as HomeIcon } from "lucide-react";
+import { MessageCircle, Menu, Globe, Home as HomeIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -83,14 +84,15 @@ const Header = () => {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Link to="/contact">
+            <a href={whatsappLink(t("whatsapp.defaultMessage"))} target="_blank" rel="noopener noreferrer">
               <Button
                 size="sm"
                 className="rounded-full bg-burgundy hover:bg-burgundy/90 text-white text-[13.5px] font-medium py-[11px] px-6"
               >
-                {t("hero.bookConsultation")}
+                <MessageCircle className="me-1.5 h-4 w-4" />
+                {t("hero.freeConsultationShort")}
               </Button>
-            </Link>
+            </a>
           </div>
 
           {/* Mobile hamburger */}

@@ -38,7 +38,7 @@ const AboutHero = ({ eyebrow, title, lead, image, imageAlt = "" }: AboutHeroProp
 
           <RevealOnScroll delay={120} className="order-1 md:order-2">
             <div className="relative rounded-[28px] overflow-hidden aspect-[4/5] md:aspect-[3/4]">
-              <img src={image} alt={imageAlt} className="w-full h-full object-cover" />
+              <img src={image} alt={imageAlt} className="w-full h-full object-cover grayscale" />
             </div>
           </RevealOnScroll>
         </div>

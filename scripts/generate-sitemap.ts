@@ -36,6 +36,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/contact", changefreq: "monthly", priority: "0.8" },
   { path: "/blogs", changefreq: "weekly", priority: "0.8" },
   { path: "/faq", changefreq: "monthly", priority: "0.8" },
+  { path: "/turkish-citizenship", changefreq: "monthly", priority: "0.9" },
   // FAQ guides (in code, not the blogs table) - keep in sync with src/data/guides/index.ts (GUIDES)
   ...[
     "turkish-residence-permit-through-property",

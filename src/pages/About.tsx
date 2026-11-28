@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 // Founder placeholder photo; see the hidden FounderProfile block below.
 // import founderPhoto from "@/assets/hero-villa.webp";
 import buildingDetail from "@/assets/photos/about-facade.webp";
-import heroIstanbul1 from "@/assets/photos/about-rooftops.webp";
+import heroIstanbul1 from "@/assets/photos/about-galata.webp";
 import SEOHead from "@/components/SEOHead";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import AboutHero from "@/components/editorial/AboutHero";

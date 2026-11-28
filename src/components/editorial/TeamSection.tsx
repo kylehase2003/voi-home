@@ -46,7 +46,7 @@ const TeamSection = ({ eyebrow, title, intro, members }: TeamSectionProps) => {
                     }`}
                   >
                     {m.photo ? (
-                      <img src={m.photo} alt={m.localName?.[lang] ?? m.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                      <img src={m.photo} alt={m.localName?.[lang] ?? m.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover grayscale" />
                     ) : (
                       <span
                         aria-hidden
@@ -64,6 +64,8 @@ const TeamSection = ({ eyebrow, title, intro, members }: TeamSectionProps) => {
                       className={`text-3xl md:text-[40px] leading-[1.1] tracking-[-1px] text-foreground mb-5 ${serif}`}
                     >
                       {m.localName?.[lang] ?? m.name}
+                      {/* the burgundy dot after each name: a small signature of the brand */}
+                      <span aria-hidden="true" className="ms-1 inline-block h-[0.2em] w-[0.2em] rounded-full bg-burgundy align-baseline" />
                     </h3>
                     <p className="text-muted-foreground leading-[1.7]">{m.bio[lang] ?? m.bio.en}</p>
                   </div>

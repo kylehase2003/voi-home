@@ -67,7 +67,8 @@
     "ourTeam": "Наша команда",
     "admin": "Администратор",
     "services": "Услуги",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "citizenship": "Гражданство Турции"
   },
   "hero": {
     "title": "Выбираем неспешно.\nЗнаем досконально.",
@@ -87,7 +88,9 @@
     "search": "Поиск",
     "eyebrow": "Бутиковая недвижимость · Стамбул и Бодрум",
     "exploreProperties": "Смотреть дома",
-    "bookConsultation": "Связаться с нами"
+    "bookConsultation": "Связаться с нами",
+    "freeConsultation": "Бесплатная консультация в WhatsApp",
+    "freeConsultationShort": "Бесплатная консультация"
   },
   "propertyTypes": {
     "apartment": "Квартира",
@@ -356,7 +359,11 @@
       "tips": "Советы",
       "district-guide": "Гид по району"
     },
-    "readMoreAbout": "Читать далее о"
+    "readMoreAbout": "Читать далее о",
+    "sections": {
+      "articles": "Статьи и гиды",
+      "news": "Новости рынка"
+    }
   },
   "privacy": {
     "title": "Политика конфиденциальности",

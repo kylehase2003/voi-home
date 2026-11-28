@@ -15,6 +15,7 @@ import BlogCategoryPicker from "@/components/editorial/BlogCategoryPicker";
 import PropertyScrollShowcase from "@/components/editorial/PropertyScrollShowcase";
 import PhotoScroller from "@/components/editorial/PhotoScroller";
 import PartnerStrip from "@/components/editorial/PartnerStrip";
+import CitizenshipBanner from "@/components/citizenship/CitizenshipBanner";
 import { MUNICIPALITIES } from "@/data/municipalities";
 import serviceKitchen from "@/assets/photos/service-kitchen.webp";
 import serviceTower from "@/assets/photos/service-tower.webp";
@@ -67,6 +68,10 @@ const Experience = () => {
 
         <RevealOnScroll>
           <FeaturedProperties />
+        </RevealOnScroll>
+
+        <RevealOnScroll className="mx-auto max-w-6xl px-6 pb-16 md:pb-24">
+          <CitizenshipBanner />
         </RevealOnScroll>
 
         <PartnerStrip />

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight } from "lucide-react";
@@ -16,6 +17,11 @@ const PropertyScrollShowcase = () => {
   const isRTL = i18n.language === "ar";
   const { properties, loading } = useProperties();
   const featured = properties.slice(0, 3);
+  // On desktop the active home is shown larger; tapping a smaller one brings
+  // it forward, tapping the large one opens it.
+  const [active, setActive] = useState(1);
+  const cols = featured.map((_, i) => (i === Math.min(active, featured.length - 1) ? "1.45fr" : "1fr")).join(" ");
+  const isDesktop = () => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches;
 
   if (loading || featured.length === 0) return null;
 
@@ -31,16 +37,26 @@ const PropertyScrollShowcase = () => {
           </h2>
         </div>
 
-        <div className={`-mx-4 px-4 flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2 md:mx-0 md:px-0 md:grid md:items-center md:gap-6 lg:gap-10 md:overflow-visible ${
-            featured.length === 3 ? "md:grid-cols-[1fr_1.35fr_1fr] md:max-w-6xl md:mx-auto" : "md:grid-cols-3"
-          }`}>
+        <div className={`-mx-4 px-4 flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2 md:mx-0 md:px-0 md:grid md:items-center md:gap-6 lg:gap-10 md:overflow-visible md:max-w-6xl md:mx-auto md:[grid-template-columns:var(--cols)] md:transition-[grid-template-columns] md:duration-700 md:ease-[cubic-bezier(0.22,1,0.36,1)]`}
+          style={{ ["--cols" as string]: cols }}>
           {featured.map((property, i) => (
             <RevealOnScroll
               key={property.id}
               delay={i * 120}
               className="snap-start shrink-0 w-[78%] sm:w-[45%] md:w-auto"
             >
-              <PropertyCardMinimal property={property} />
+              <div
+                onClickCapture={(e) => {
+                  if (i !== active && isDesktop()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setActive(i);
+                  }
+                }}
+                className={`transition-opacity duration-500 ${i === active ? "" : "md:opacity-80 md:hover:opacity-100 md:cursor-zoom-in"}`}
+              >
+                <PropertyCardMinimal property={property} />
+              </div>
             </RevealOnScroll>
           ))}
         </div>

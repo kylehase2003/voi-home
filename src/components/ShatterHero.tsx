@@ -7,7 +7,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ArrowRight, ArrowUpRight, Map as MapIcon, Search } from "lucide-react";
 import { COUNTRIES, TURKIYE_CITIES, getDistrictsForCity } from "@/constants/property";
 import { useFilterOptions } from "@/hooks/useFilterOptions";
-import heroSkyline from "@/assets/photos/hero-skyline.webp";
+import heroBosphorus from "@/assets/photos/hero-bosphorus.webp";
+import { whatsappLink } from "@/lib/whatsapp";
 import tileVillaGarden from "@/assets/photos/tile-villa-garden.webp";
 import tileInteriorLounge from "@/assets/photos/tile-interior-lounge.webp";
 import tileWalkInCloset from "@/assets/photos/tile-walk-in-closet.webp";
@@ -18,16 +19,24 @@ import tileBrickResidence from "@/assets/photos/tile-brick-residence.webp";
 const SATOSHI = "'Satoshi', 'General Sans', sans-serif";
 const GENERAL_SANS = "'General Sans', -apple-system, sans-serif";
 
-// Scattered final resting positions for each tile (percent of viewport, desktop).
-// No rotation - the reference keeps every tile axis-aligned, just scattered by position.
+// Photos for the carousel under the search bar (the second stage of the
+// hero). The active photo sits large in the middle, neighbours smaller on each
+// side; tapping one brings it to the middle, and it advances on its own.
 const TILES = [
-  { src: tileVillaGarden, top: "9%", left: "5%", w: 170, h: 135 },
-  { src: tileInteriorLounge, top: "5%", left: "80%", w: 155, h: 195 },
-  { src: tileWalkInCloset, top: "42%", left: "2%", w: 190, h: 145 },
-  { src: tilePoolGarden, top: "50%", left: "84%", w: 165, h: 165 },
-  { src: tileMarinaApartments, top: "74%", left: "58%", w: 180, h: 135 },
-  { src: tileBrickResidence, top: "22%", left: "20%", w: 135, h: 115 },
+  tileVillaGarden, tileInteriorLounge, tilePoolGarden, tileMarinaApartments, tileBrickResidence, tileWalkInCloset,
 ];
+
+// Offset from the active photo -> position and size in the carousel.
+const SLOT = (offset: number) => {
+  switch (offset) {
+    case 0: return { x: 0, scale: 1, opacity: 1, z: 3 };
+    case 1: return { x: 255, scale: 0.6, opacity: 0.9, z: 2 };
+    case -1: return { x: -255, scale: 0.6, opacity: 0.9, z: 2 };
+    case 2: return { x: 405, scale: 0.42, opacity: 0.55, z: 1 };
+    case -2: return { x: -405, scale: 0.42, opacity: 0.55, z: 1 };
+    default: return { x: 0, scale: 0.3, opacity: 0, z: 0 };
+  }
+};
 
 const ShatterHero = () => {
   const { t, i18n } = useTranslation();
@@ -38,7 +47,15 @@ const ShatterHero = () => {
   const pinRef = useRef<HTMLDivElement | null>(null);
   const heroImgRef = useRef<HTMLDivElement | null>(null);
   const wordsRef = useRef<HTMLSpanElement[]>([]);
-  const tileRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => setActive((a) => (a + 1) % TILES.length), 4500);
+    return () => window.clearInterval(id);
+  }, [paused]);
   const filterRef = useRef<HTMLDivElement | null>(null);
   const statementRef = useRef<HTMLDivElement | null>(null);
 
@@ -238,7 +255,7 @@ const ShatterHero = () => {
           onClick={handleSearch}
           size="icon"
           aria-label={t("hero.search")}
-          className="group h-11 w-11 rounded-full bg-gold hover:bg-gold/90 text-white shrink-0 transition-all duration-300 hover:scale-105"
+          className="group h-11 w-11 rounded-full bg-burgundy hover:bg-burgundy/90 text-white shrink-0 transition-all duration-300 hover:scale-105"
         >
           <Search className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
         </Button>
@@ -270,8 +287,7 @@ const ShatterHero = () => {
         const mm = gsap.matchMedia();
 
         mm.add("(min-width: 768px)", () => {
-          const tiles = tileRefs.current.filter(Boolean) as HTMLDivElement[];
-          gsap.set(tiles, { scale: 0.3, opacity: 0 });
+          gsap.set(carouselRef.current, { y: 40, opacity: 0 });
           gsap.set(filterRef.current, { scale: 0.3, opacity: 0 });
           gsap.set(statementRef.current, { opacity: 0, y: 30, filter: "blur(8px)" });
 
@@ -300,7 +316,7 @@ const ShatterHero = () => {
               { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.15, ease: "power2.out" },
               0.14,
             )
-            .to(tiles, { scale: 1, opacity: 1, duration: 0.2, stagger: 0.01, ease: "power2.out" }, 0.2)
+            .to(carouselRef.current, { y: 0, opacity: 1, duration: 0.2, ease: "power2.out" }, 0.3)
             .to(filterRef.current, { scale: 1, opacity: 1, duration: 0.15, ease: "power2.out" }, 0.38)
             .set({}, {}, 0.62);
         });
@@ -322,7 +338,7 @@ const ShatterHero = () => {
       <div ref={pinRef} className="relative md:sticky md:top-0 h-[70vh] md:h-screen w-full overflow-hidden bg-background">
         {/* Hero image + headline + badge, animated together as one unit as you scroll */}
         <div ref={heroImgRef} className="absolute inset-0">
-          <img src={heroSkyline} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center 30%" }} />
+          <img src={heroBosphorus} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center 55%" }} />
           <div
             className="absolute inset-0"
             style={{
@@ -387,13 +403,15 @@ const ShatterHero = () => {
               <MapIcon className="mr-2 h-4 w-4" />
               {t("hero.mapView")}
             </Button>
-            <Link
-              to="/contact"
-              className="text-[14px] font-medium text-white/65 hover:text-white transition-colors"
+            <a
+              href={whatsappLink(t("whatsapp.defaultMessage"))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[14px] font-medium text-white/75 hover:text-white transition-colors"
               style={{ fontFamily: GENERAL_SANS }}
             >
-              {t("hero.bookConsultation")} →
-            </Link>
+              {t("hero.freeConsultation")} →
+            </a>
           </div>
         </div>
 
@@ -427,26 +445,8 @@ const ShatterHero = () => {
         </a>
         </div>
 
-        {/* Scatter tiles */}
-        {TILES.map((tile, i) => (
-          <div
-            key={i}
-            ref={(el) => (tileRefs.current[i] = el)}
-            className="absolute rounded-[14px] overflow-hidden hidden md:block"
-            style={{
-              top: tile.top,
-              left: tile.left,
-              width: tile.w,
-              height: tile.h,
-              boxShadow: "0 4px 20px rgba(29,27,24,0.1)",
-            }}
-          >
-            <img src={tile.src} alt="" className="w-full h-full object-cover" />
-          </div>
-        ))}
-
         {/* Statement + property filter - desktop only, revealed on scroll alongside the scatter tiles */}
-        <div className="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex-col items-center gap-7 w-[min(90vw,900px)]">
+        <div className="hidden md:flex absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 flex-col items-center gap-6 w-[min(90vw,900px)]">
           <div
             ref={statementRef}
             className="text-center text-2xl lg:text-[32px] leading-[1.25] tracking-[-0.5px] text-foreground font-serif"
@@ -461,6 +461,51 @@ const ShatterHero = () => {
             style={{ fontFamily: GENERAL_SANS }}
           >
             {renderFilterFields()}
+          </div>
+
+          {/* Photo carousel (with its dots, revealed together on scroll) */}
+          <div ref={carouselRef} className="flex w-full flex-col items-center gap-3">
+          <div
+            className="relative h-[210px] w-full"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
+            {TILES.map((src, i) => {
+              const n = TILES.length;
+              let offset = (i - active + n) % n;
+              if (offset > n / 2) offset -= n;
+              const slot = SLOT(offset);
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`Photo ${i + 1}`}
+                  onClick={() => setActive(i)}
+                  className="absolute left-1/2 top-1/2 h-[210px] w-[320px] overflow-hidden rounded-[18px] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{
+                    transform: `translate(calc(-50% + ${slot.x}px), -50%) scale(${slot.scale})`,
+                    opacity: slot.opacity,
+                    zIndex: slot.z,
+                    pointerEvents: slot.opacity === 0 ? "none" : "auto",
+                    boxShadow: offset === 0 ? "0 20px 50px -15px rgba(29,27,24,0.35)" : "0 4px 20px rgba(29,27,24,0.1)",
+                  }}
+                >
+                  <img src={src} alt="" className="h-full w-full object-cover" />
+                </button>
+              );
+            })}
+          </div>
+          <div className="flex gap-2">
+            {TILES.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`Show photo ${i + 1}`}
+                onClick={() => setActive(i)}
+                className={`h-1.5 rounded-full transition-all ${i === active ? "w-6 bg-burgundy" : "w-1.5 bg-foreground/20"}`}
+              />
+            ))}
+          </div>
           </div>
         </div>
       </div>

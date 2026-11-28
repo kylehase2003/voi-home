@@ -69,7 +69,8 @@
     "ourTeam": "فريقنا",
     "admin": "المسؤول",
     "services": "الخدمات",
-    "faq": "الأسئلة الشائعة"
+    "faq": "الأسئلة الشائعة",
+    "citizenship": "الجنسية التركية"
   },
   "hero": {
     "eyebrow": "عقارات بوتيكية · إسطنبول وبودروم",
@@ -90,7 +91,9 @@
     "minPrice": "الحد الأدنى للسعر",
     "maxPrice": "الحد الأقصى للسعر",
     "search": "بحث",
-    "scroll": "مرر للأسفل"
+    "scroll": "مرر للأسفل",
+    "freeConsultation": "استشارة مجانية عبر واتساب",
+    "freeConsultationShort": "استشارة مجانية"
   },
   "propertyTypes": {
     "apartment": "شقة",
@@ -376,7 +379,11 @@
       "tips": "نصائح",
       "district-guide": "دليل المنطقة"
     },
-    "readMoreAbout": "اقرأ المزيد عن"
+    "readMoreAbout": "اقرأ المزيد عن",
+    "sections": {
+      "articles": "مقالات وأدلة",
+      "news": "أخبار السوق"
+    }
   },
   "privacy": {
     "title": "سياسة الخصوصية",

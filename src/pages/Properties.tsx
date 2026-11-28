@@ -13,6 +13,7 @@ import PropertyCardMinimal from "@/components/property/PropertyCardMinimal";
 import { PropertyFilters } from "@/components/property/PropertyFilters";
 import LoadingSpinner from "@/components/property/LoadingSpinner";
 import QuickFilterBar from "@/components/property/QuickFilterBar";
+import CitizenshipBanner from "@/components/citizenship/CitizenshipBanner";
 import SEOHead from "@/components/SEOHead";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
@@ -273,6 +274,9 @@ const Properties = () => {
                 )}
               </>
             )}
+            <div className="mx-auto mt-20 max-w-6xl">
+              <CitizenshipBanner />
+            </div>
           </div>
         </section>
       </main>

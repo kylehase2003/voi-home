@@ -24,6 +24,9 @@ interface Blog {
   tags_ar: string[] | null;
   region: string | null;
 }
+// Shown in the second, "Market news" section of the Journal.
+const NEWS_CATEGORIES = ["market-update", "news"];
+
 const Blogs = () => {
   const {
     t,
@@ -83,7 +86,7 @@ const Blogs = () => {
   return <div className="min-h-screen flex flex-col bg-background">
       <SEOHead
         title="The Journal — Notes on Property in Türkiye"
-        description="Considered writing on the Istanbul and Bodrum property markets, Turkish citizenship by investment, and the details worth knowing before you buy."
+        description="Considered writing on the Istanbul property market, Turkish citizenship by investment, and the details worth knowing before you buy."
         path="/blogs"
         breadcrumbs={[{ name: "Journal", path: "/blogs" }]}
       />
@@ -117,16 +120,33 @@ const Blogs = () => {
                 {t("blogs.loading")}
               </div> : filteredBlogs.length === 0 ? <div className="text-center max-w-2xl mx-auto text-muted-foreground">
                 {t("blogs.noPosts")}
-              </div> : <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
-                {filteredBlogs.map((blog, index) => (
-                  <RevealOnScroll key={blog.id} delay={(index % 6) * 60}>
-                    <BlogCardMinimal
-                      blog={blog}
-                      category={blog.category ? getTranslatedCategory(blog.category) : undefined}
-                    />
-                  </RevealOnScroll>
-                ))}
-              </div>}
+              </div> : (
+                // Articles (guides, lifestyle, investment) first, then market news.
+                [
+                  { key: "articles", items: filteredBlogs.filter((b) => !NEWS_CATEGORIES.includes(b.category || "")) },
+                  { key: "news", items: filteredBlogs.filter((b) => NEWS_CATEGORIES.includes(b.category || "")) },
+                ]
+                  .filter((group) => group.items.length > 0)
+                  .map((group, gi) => (
+                    <div key={group.key} className={gi > 0 ? "mt-24 border-t border-border pt-16" : ""}>
+                      {categoryFilter === "all" && (
+                        <h2 className={`mb-10 text-2xl md:text-[32px] tracking-[-0.8px] text-foreground ${i18n.language === "ar" ? "font-arabic" : "font-serif"}`}>
+                          {t(`blogs.sections.${group.key}`)}
+                        </h2>
+                      )}
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+                        {group.items.map((blog, index) => (
+                          <RevealOnScroll key={blog.id} delay={(index % 6) * 60}>
+                            <BlogCardMinimal
+                              blog={blog}
+                              category={blog.category ? getTranslatedCategory(blog.category) : undefined}
+                            />
+                          </RevealOnScroll>
+                        ))}
+                      </div>
+                    </div>
+                  ))
+              )}
           </div>
         </section>
       </main>
