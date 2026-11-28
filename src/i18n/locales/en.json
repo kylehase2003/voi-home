@@ -378,7 +378,8 @@
     "readMoreAbout": "Read more about",
     "sections": {
       "articles": "Articles and guides",
-      "news": "Market news"
+      "news": "Market news",
+      "all": "All"
     }
   },
   "privacy": {

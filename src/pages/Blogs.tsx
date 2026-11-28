@@ -24,8 +24,9 @@ interface Blog {
   tags_ar: string[] | null;
   region: string | null;
 }
-// Shown in the second, "Market news" section of the Journal.
+// Categories counted as "Market news" in the Journal filter; everything else is "Articles and guides".
 const NEWS_CATEGORIES = ["market-update", "news"];
+type Group = "all" | "articles" | "news";
 
 const Blogs = () => {
   const {
@@ -37,6 +38,10 @@ const Blogs = () => {
   const [filteredBlogs, setFilteredBlogs] = useState<Blog[]>([]);
   const [loading, setLoading] = useState(true);
   const [categoryFilter, setCategoryFilter] = useState<string>(searchParams.get("category") || "all");
+  const [group, setGroup] = useState<Group>("all");
+  const inGroup = (b: Blog) =>
+    group === "all" ? true : group === "news" ? NEWS_CATEGORIES.includes(b.category || "") : !NEWS_CATEGORIES.includes(b.category || "");
+  const visibleBlogs = filteredBlogs.filter(inGroup);
   const getTranslatedCategory = (category: string) => {
     // Try with blogs.category namespace first
     const translationKey = `blogs.category.${category.toLowerCase()}`;
@@ -120,33 +125,42 @@ const Blogs = () => {
                 {t("blogs.loading")}
               </div> : filteredBlogs.length === 0 ? <div className="text-center max-w-2xl mx-auto text-muted-foreground">
                 {t("blogs.noPosts")}
-              </div> : (
-                // Articles (guides, lifestyle, investment) first, then market news.
-                [
-                  { key: "articles", items: filteredBlogs.filter((b) => !NEWS_CATEGORIES.includes(b.category || "")) },
-                  { key: "news", items: filteredBlogs.filter((b) => NEWS_CATEGORIES.includes(b.category || "")) },
-                ]
-                  .filter((group) => group.items.length > 0)
-                  .map((group, gi) => (
-                    <div key={group.key} className={gi > 0 ? "mt-24 border-t border-border pt-16" : ""}>
-                      {categoryFilter === "all" && (
-                        <h2 className={`mb-10 text-2xl md:text-[32px] tracking-[-0.8px] text-foreground ${i18n.language === "ar" ? "font-arabic" : "font-serif"}`}>
-                          {t(`blogs.sections.${group.key}`)}
-                        </h2>
-                      )}
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
-                        {group.items.map((blog, index) => (
-                          <RevealOnScroll key={blog.id} delay={(index % 6) * 60}>
-                            <BlogCardMinimal
-                              blog={blog}
-                              category={blog.category ? getTranslatedCategory(blog.category) : undefined}
-                            />
-                          </RevealOnScroll>
-                        ))}
-                      </div>
-                    </div>
-                  ))
-              )}
+              </div> : <>
+                {/* Filter tabs */}
+                <div className="mb-12 flex flex-wrap justify-center gap-2" role="tablist">
+                  {(["all", "articles", "news"] as Group[]).map((g) => {
+                    const count = g === "all" ? filteredBlogs.length
+                      : filteredBlogs.filter((b) => (g === "news") === NEWS_CATEGORIES.includes(b.category || "")).length;
+                    return (
+                      <button
+                        key={g}
+                        type="button"
+                        role="tab"
+                        aria-selected={group === g}
+                        onClick={() => setGroup(g)}
+                        className={`rounded-full border px-5 py-2.5 text-sm transition-colors ${
+                          group === g
+                            ? "border-burgundy bg-burgundy text-white"
+                            : "border-border bg-white text-foreground hover:border-foreground/30"
+                        }`}
+                      >
+                        {t(`blogs.sections.${g}`)}
+                        <span className={`ms-2 text-xs ${group === g ? "text-white/70" : "text-muted-foreground"}`}>{count}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+                  {visibleBlogs.map((blog, index) => (
+                    <RevealOnScroll key={blog.id} delay={(index % 6) * 60}>
+                      <BlogCardMinimal
+                        blog={blog}
+                        category={blog.category ? getTranslatedCategory(blog.category) : undefined}
+                      />
+                    </RevealOnScroll>
+                  ))}
+                </div>
+              </>}
           </div>
         </section>
       </main>

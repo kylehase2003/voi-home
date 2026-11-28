@@ -362,7 +362,8 @@
     "readMoreAbout": "Читать далее о",
     "sections": {
       "articles": "Статьи и гиды",
-      "news": "Новости рынка"
+      "news": "Новости рынка",
+      "all": "Все"
     }
   },
   "privacy": {

@@ -382,7 +382,8 @@
     "readMoreAbout": "اقرأ المزيد عن",
     "sections": {
       "articles": "مقالات وأدلة",
-      "news": "أخبار السوق"
+      "news": "أخبار السوق",
+      "all": "الكل"
     }
   },
   "privacy": {
