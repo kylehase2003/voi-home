@@ -17,11 +17,11 @@ const PropertyScrollShowcase = () => {
   const isRTL = i18n.language === "ar";
   const { properties, loading } = useProperties();
   const featured = properties.slice(0, 3);
-  // On desktop the active home is shown larger; tapping a smaller one brings
-  // it forward, tapping the large one opens it.
-  const [active, setActive] = useState(1);
-  const cols = featured.map((_, i) => (i === Math.min(active, featured.length - 1) ? "1.45fr" : "1fr")).join(" ");
-  const isDesktop = () => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches;
+  // On desktop the hovered home grows and steps forward while the others
+  // shrink back to the small size; leaving the row returns to the middle one.
+  const middle = Math.floor(featured.length / 2);
+  const [active, setActive] = useState(middle);
+  const cols = featured.map((_, i) => (i === active ? "1.45fr" : "1fr")).join(" ");
 
   if (loading || featured.length === 0) return null;
 
@@ -38,7 +38,8 @@ const PropertyScrollShowcase = () => {
         </div>
 
         <div className={`-mx-4 px-4 flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2 md:mx-0 md:px-0 md:grid md:items-center md:gap-6 lg:gap-10 md:overflow-visible md:max-w-6xl md:mx-auto md:[grid-template-columns:var(--cols)] md:transition-[grid-template-columns] md:duration-700 md:ease-[cubic-bezier(0.22,1,0.36,1)]`}
-          style={{ ["--cols" as string]: cols }}>
+          style={{ ["--cols" as string]: cols }}
+          onMouseLeave={() => setActive(middle)}>
           {featured.map((property, i) => (
             <RevealOnScroll
               key={property.id}
@@ -46,14 +47,12 @@ const PropertyScrollShowcase = () => {
               className="snap-start shrink-0 w-[78%] sm:w-[45%] md:w-auto"
             >
               <div
-                onClickCapture={(e) => {
-                  if (i !== active && isDesktop()) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setActive(i);
-                  }
-                }}
-                className={`transition-opacity duration-500 ${i === active ? "" : "md:opacity-80 md:hover:opacity-100 md:cursor-zoom-in"}`}
+                onMouseEnter={() => setActive(i)}
+                className={`relative transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  i === active
+                    ? "md:z-10 md:-translate-y-4 md:scale-[1.03] md:drop-shadow-[0_30px_40px_rgba(29,27,24,0.22)]"
+                    : "md:z-0 md:translate-y-0 md:scale-[0.97] md:opacity-75"
+                }`}
               >
                 <PropertyCardMinimal property={property} />
               </div>

@@ -53,7 +53,7 @@ const ShatterHero = () => {
 
   useEffect(() => {
     if (paused) return;
-    const id = window.setInterval(() => setActive((a) => (a + 1) % TILES.length), 4500);
+    const id = window.setInterval(() => setActive((a) => (a + 1) % TILES.length), 2200);
     return () => window.clearInterval(id);
   }, [paused]);
   const filterRef = useRef<HTMLDivElement | null>(null);
@@ -481,7 +481,7 @@ const ShatterHero = () => {
                   type="button"
                   aria-label={`Photo ${i + 1}`}
                   onClick={() => setActive(i)}
-                  className="absolute left-1/2 top-1/2 h-[210px] w-[320px] overflow-hidden rounded-[18px] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  className="absolute left-1/2 top-1/2 h-[210px] w-[320px] overflow-hidden rounded-[18px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   style={{
                     transform: `translate(calc(-50% + ${slot.x}px), -50%) scale(${slot.scale})`,
                     opacity: slot.opacity,
