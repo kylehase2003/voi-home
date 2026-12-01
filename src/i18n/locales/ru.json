@@ -1377,6 +1377,10 @@
     "partners": {
       "tag": "Надёжные партнёры",
       "viewAll": "Все партнёры"
+    },
+    "servicesIndex": {
+      "explore": "Подробнее об услуге",
+      "viewAll": "Все услуги"
     }
   },
   "comingSoon": {

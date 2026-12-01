@@ -8,7 +8,7 @@ import Header from "@/components/Header";
 import ShatterHero from "@/components/ShatterHero";
 import FeaturedProperties from "@/components/FeaturedProperties";
 import RevealOnScroll from "@/components/RevealOnScroll";
-import ServicesRows from "@/components/editorial/ServicesRows";
+import ServicesIndex from "@/components/editorial/ServicesIndex";
 import TestimonialBreak from "@/components/editorial/TestimonialBreak";
 import ProcessSteps from "@/components/editorial/ProcessSteps";
 import BlogCategoryPicker from "@/components/editorial/BlogCategoryPicker";
@@ -17,8 +17,6 @@ import PhotoScroller from "@/components/editorial/PhotoScroller";
 import PartnerStrip from "@/components/editorial/PartnerStrip";
 import CitizenshipBanner from "@/components/citizenship/CitizenshipBanner";
 import { MUNICIPALITIES } from "@/data/municipalities";
-import serviceKitchen from "@/assets/photos/service-kitchen.webp";
-import serviceTower from "@/assets/photos/service-tower.webp";
 import testimonialBosphorus from "@/assets/photos/testimonial-bosphorus.webp";
 import processLivingRoom from "@/assets/photos/process-living-room.webp";
 
@@ -46,24 +44,9 @@ const Experience = () => {
       <PropertyScrollShowcase />
 
       <main>
-        <ServicesRows
+        <ServicesIndex
           headline={t("home.services.headline")}
           subheadline={t("home.services.subheadline")}
-          rows={[
-            {
-              tag: t("ourServices.item3.title"),
-              title: t("home.services.row1.title"),
-              description: t("home.services.row1.description"),
-              image: serviceKitchen,
-            },
-            {
-              reversed: true,
-              tag: t("ourServices.item1.title"),
-              title: t("home.services.row2.title"),
-              description: t("home.services.row2.description"),
-              image: serviceTower,
-            },
-          ]}
         />
 
         <RevealOnScroll>

@@ -1375,6 +1375,10 @@
     "partners": {
       "tag": "Trusted partners",
       "viewAll": "View all partners"
+    },
+    "servicesIndex": {
+      "explore": "Explore the service",
+      "viewAll": "View all services"
     }
   },
   "comingSoon": {
