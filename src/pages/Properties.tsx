@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, SlidersHorizontal } from "lucide-react";
 import { useProperties } from "@/hooks/useProperties";
 import { useFilterOptions } from "@/hooks/useFilterOptions";
 import { PropertyFilters as Filters } from "@/types/property";
@@ -117,12 +117,8 @@ const Properties = () => {
     setVisibleCount(BATCH);
   }, [filters]);
   const visibleProperties = properties.slice(0, visibleCount);
-  const [moreOpen, setMoreOpen] = useState(false);
 
   const handleQuickChange = (patch: Partial<Filters>) => setFilters((prev) => ({ ...prev, ...patch }));
-  const activeMoreCount = [filters.propertyType, filters.transactionType, filters.constructionStatus].filter(Boolean).length
-    + (filters.benefits?.length || 0) + (filters.amenities?.length || 0);
-
   const handleFilterChange = (key: keyof Filters, value: string | string[]) => {
     setFilters(prev => {
       const newFilters = {
@@ -203,20 +199,22 @@ const Properties = () => {
         {/* Properties Listing Section */}
         <section className="py-12 bg-background">
           <div className="container mx-auto px-4">
-            <QuickFilterBar
-              filters={filters}
-              onChange={handleQuickChange}
-              onOpenMore={() => setMoreOpen(true)}
-              activeMoreCount={activeMoreCount}
-            />
+            <QuickFilterBar filters={filters} onChange={handleQuickChange} />
 
-            {/* Full filter list, opened from "More filters" */}
-            <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
-              <SheetContent side={i18n.language === "ar" ? "right" : "left"} className="w-[320px] overflow-y-auto bg-background">
-                <SheetHeader>
-                  <SheetTitle>{t('properties.filters')}</SheetTitle>
-                </SheetHeader>
-                <div className="mt-6 pb-6">
+            {/* Mobile: the full filter list opens in a sheet (desktop shows it as the sidebar) */}
+            <div className="lg:hidden mb-8">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="outline" className="w-full rounded-full h-12">
+                    <SlidersHorizontal className="me-2 h-4 w-4" />
+                    {t('properties.filters')}
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side={i18n.language === "ar" ? "right" : "left"} className="w-[320px] overflow-y-auto bg-background">
+                  <SheetHeader>
+                    <SheetTitle>{t('properties.filters')}</SheetTitle>
+                  </SheetHeader>
+                  <div className="mt-6 pb-6">
                   <PropertyFilters
                     filters={filters}
                     onFilterChange={handleFilterChange}
@@ -228,52 +226,75 @@ const Properties = () => {
                     availableBenefits={filterOptions.benefits}
                     availableStatuses={filterOptions.statuses}
                   />
-                </div>
-              </SheetContent>
-            </Sheet>
-
-            {loading ? (
-              <LoadingSpinner message={t('properties.loading')} />
-            ) : properties.length === 0 ? (
-              <div className="text-center py-12">
-                <p className="mb-6 text-muted-foreground">
-                  {t('properties.noProperties')}
-                </p>
-                <Button
-                  variant="outline"
-                  className="border-burgundy text-burgundy hover:bg-burgundy hover:text-white rounded-full"
-                  onClick={clearFilters}
-                >
-                  {t('properties.viewAllProperties')}
-                </Button>
-              </div>
-            ) : (
-              <>
-                <p className="mb-6 text-sm text-muted-foreground">
-                  {t('properties.quick.showing', { shown: visibleProperties.length, total: properties.length })}
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
-                  {visibleProperties.map((property, index) => (
-                    <RevealOnScroll key={property.id} delay={(index % BATCH) * 40}>
-                      <PropertyCardMinimal property={property} />
-                    </RevealOnScroll>
-                  ))}
-                </div>
-                {visibleCount < properties.length && (
-                  <div className="mt-14 flex justify-center">
-                    <Button
-                      size="lg"
-                      variant="outline"
-                      className="group rounded-full border-foreground/20 px-8"
-                      onClick={() => setVisibleCount((c) => c + BATCH)}
-                    >
-                      {t('properties.quick.loadMore')}
-                      <ArrowRight className="ms-2 h-4 w-4 rotate-90 transition-transform group-hover:translate-y-0.5" />
-                    </Button>
                   </div>
-                )}
-              </>
-            )}
+                </SheetContent>
+              </Sheet>
+            </div>
+
+            <div className="flex gap-10">
+              {/* Desktop sidebar filters */}
+              <aside className="hidden lg:block w-64 flex-shrink-0 max-h-[calc(100vh-8rem)] overflow-y-auto sticky top-28 pr-2">
+                <h2 className={`text-xs font-medium uppercase tracking-[1.5px] mb-5 text-muted-foreground ${i18n.language === 'ar' ? 'font-arabic' : ''}`}>
+                  {t('properties.filters')}
+                </h2>
+                  <PropertyFilters
+                    filters={filters}
+                    onFilterChange={handleFilterChange}
+                    onClearFilters={clearFilters}
+                    availableAmenities={filterOptions.amenities}
+                    availablePropertyTypes={filterOptions.propertyTypes}
+                    availableLayouts={filterOptions.layouts}
+                    availableTransactionTypes={filterOptions.transactionTypes}
+                    availableBenefits={filterOptions.benefits}
+                    availableStatuses={filterOptions.statuses}
+                  />
+              </aside>
+
+              <div className="flex-1 min-w-0">
+              {loading ? (
+                <LoadingSpinner message={t('properties.loading')} />
+              ) : properties.length === 0 ? (
+                <div className="text-center py-12">
+                  <p className="mb-6 text-muted-foreground">
+                    {t('properties.noProperties')}
+                  </p>
+                  <Button
+                    variant="outline"
+                    className="border-burgundy text-burgundy hover:bg-burgundy hover:text-white rounded-full"
+                    onClick={clearFilters}
+                  >
+                    {t('properties.viewAllProperties')}
+                  </Button>
+                </div>
+              ) : (
+                <>
+                  <p className="mb-6 text-sm text-muted-foreground">
+                    {t('properties.quick.showing', { shown: visibleProperties.length, total: properties.length })}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+                    {visibleProperties.map((property, index) => (
+                      <RevealOnScroll key={property.id} delay={(index % BATCH) * 40}>
+                        <PropertyCardMinimal property={property} />
+                      </RevealOnScroll>
+                    ))}
+                  </div>
+                  {visibleCount < properties.length && (
+                    <div className="mt-14 flex justify-center">
+                      <Button
+                        size="lg"
+                        variant="outline"
+                        className="group rounded-full border-foreground/20 px-8"
+                        onClick={() => setVisibleCount((c) => c + BATCH)}
+                      >
+                        {t('properties.quick.loadMore')}
+                        <ArrowRight className="ms-2 h-4 w-4 rotate-90 transition-transform group-hover:translate-y-0.5" />
+                      </Button>
+                    </div>
+                  )}
+                </>
+              )}
+              </div>
+            </div>
             <div className="mx-auto mt-20 max-w-6xl">
               <CitizenshipBanner />
             </div>

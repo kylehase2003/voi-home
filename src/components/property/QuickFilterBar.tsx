@@ -1,12 +1,12 @@
 import { useTranslation } from "react-i18next";
-import { Check, ChevronDown, SlidersHorizontal, X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Slider } from "@/components/ui/slider";
 import { ISTANBUL_DISTRICTS } from "@/constants/property";
 import { PropertyFilters as Filters } from "@/types/property";
 
 // The slim bar above the listings: city, layout (1+1 ... 5+), area and a price
-// range. The full filter list still lives behind "More filters".
+// range. The full filter list stays in the sidebar (a sheet on mobile).
 
 const CITIES = [{ value: "istanbul", label: "Istanbul", labelAr: "إسطنبول" }];
 const LAYOUTS = ["1+1", "2+1", "3+1", "4+1", "5+"];
@@ -22,8 +22,6 @@ const fmt = (n: number) => (n === 0 ? "$0" : n >= 1_000_000 ? `$${n / 1_000_000}
 interface Props {
   filters: Filters;
   onChange: (patch: Partial<Filters>) => void;
-  onOpenMore: () => void;
-  activeMoreCount: number;
 }
 
 const Pill = ({ label, value, active, onClear, children, wide }: {
@@ -72,7 +70,7 @@ const Option = ({ selected, onClick, children }: { selected: boolean; onClick: (
   </button>
 );
 
-const QuickFilterBar = ({ filters, onChange, onOpenMore, activeMoreCount }: Props) => {
+const QuickFilterBar = ({ filters, onChange }: Props) => {
   const { t, i18n } = useTranslation();
   const isAr = i18n.language === "ar";
 
@@ -89,7 +87,7 @@ const QuickFilterBar = ({ filters, onChange, onOpenMore, activeMoreCount }: Prop
     : `${fmt(min)} ${t("properties.quick.to")} ${max >= PRICE_MAX ? `${fmt(PRICE_MAX)}+` : fmt(max)}`;
 
   return (
-    <div className="mx-auto mb-10 grid max-w-5xl grid-cols-2 gap-2 md:grid-cols-[1fr_1fr_1fr_1.4fr_auto] md:gap-3" dir={isAr ? "rtl" : "ltr"}>
+    <div className="mx-auto mb-10 grid max-w-5xl grid-cols-2 gap-2 md:grid-cols-[1fr_1fr_1fr_1.4fr] md:gap-3" dir={isAr ? "rtl" : "ltr"}>
       <Pill label={t("properties.quick.city")} value={cityLabel} active={!!filters.city} onClear={() => onChange({ city: "", district: "" })}>
         <Option selected={!filters.city} onClick={() => onChange({ city: "", district: "" })}>{t("properties.quick.allCities")}</Option>
         {CITIES.map((c) => (
@@ -160,17 +158,6 @@ const QuickFilterBar = ({ filters, onChange, onOpenMore, activeMoreCount }: Prop
         </div>
       </Pill>
 
-      <button
-        type="button"
-        onClick={onOpenMore}
-        className="col-span-2 flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-white px-5 text-sm text-foreground transition-colors hover:border-foreground/30 md:col-span-1"
-      >
-        <SlidersHorizontal className="h-4 w-4" />
-        {t("properties.quick.moreFilters")}
-        {activeMoreCount > 0 && (
-          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-burgundy px-1.5 text-[11px] text-white">{activeMoreCount}</span>
-        )}
-      </button>
     </div>
   );
 };
