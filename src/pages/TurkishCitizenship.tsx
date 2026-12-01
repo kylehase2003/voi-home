@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import PassportMock from "@/components/citizenship/PassportMock";
+import PassportMock, { PASSPORT_CREDIT } from "@/components/citizenship/PassportMock";
 import { whatsappLink } from "@/lib/whatsapp";
 import heroImage from "@/assets/photos/citizenship/flag-ortakoy.webp";
 
@@ -356,6 +356,11 @@ const TurkishCitizenship = () => {
             </Link>
           </div>
           <p className="mx-auto mt-10 max-w-2xl text-xs text-white/55">{l(C.disclaimer)}</p>
+          <p className="mx-auto mt-2 max-w-2xl text-[11px] text-white/40">
+            <a href={PASSPORT_CREDIT.href} target="_blank" rel="noopener noreferrer" className="hover:text-white/70">
+              {PASSPORT_CREDIT.text}
+            </a>
+          </p>
         </div>
       </section>
 
