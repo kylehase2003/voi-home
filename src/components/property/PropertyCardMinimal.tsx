@@ -114,13 +114,13 @@ const PropertyCardMinimal = ({ property, animationDelay = 0 }: PropertyCardMinim
         />
 
         {property.property_type && (
-          <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium uppercase tracking-[1px]">
+          <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium uppercase tracking-[1px] whitespace-nowrap">
             {getTranslatedPropertyType(property.property_type)}
           </div>
         )}
 
         {property.construction_status && (
-          <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium uppercase tracking-[1px]">
+          <div className="absolute bottom-4 left-4 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium uppercase tracking-[1px] whitespace-nowrap">
             {getTranslatedConstructionStatus(property.construction_status)}
           </div>
         )}
