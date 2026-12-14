@@ -6,12 +6,12 @@
 - Unclassified: 13 file(s) not represented in the graph (top: (none) 5, .css 2, .lock 1)
 
 ## Summary
-- 1299 nodes · 3235 edges · 88 communities (67 shown, 21 thin omitted)
+- 1299 nodes · 3237 edges · 88 communities (67 shown, 21 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 8 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6255b07a`
+- Built from commit: `5d78acb5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -108,7 +108,7 @@
 4. `react-i18next` - 73 edges
 5. `Button` - 49 edges
 6. `react-router-dom` - 43 edges
-7. `Header()` - 31 edges
+7. `Header()` - 32 edges
 8. `RevealOnScroll()` - 31 edges
 9. `App()` - 28 edges
 10. `supabase` - 27 edges
@@ -120,10 +120,10 @@
   index.html → public/favicon-16x16.png
 - `CategoryConfig` --references--> `Property`  [EXTRACTED]
   src/hooks/useCustomOptions.ts → src/types/property.ts
-- `Auth()` --calls--> `useAuth()`  [EXTRACTED]
-  src/pages/Auth.tsx → src/contexts/AuthContext.tsx
 - `ComingSoon()` --calls--> `whatsappLink()`  [EXTRACTED]
   src/pages/ComingSoon.tsx → src/lib/whatsapp.ts
+- `Services()` --calls--> `FaqTeaser()`  [EXTRACTED]
+  src/pages/Services.tsx → src/components/faq/FaqTeaser.tsx
 
 ## Import Cycles
 - 2-file cycle: `src/components/dashboard/DashboardSidebar.tsx -> src/pages/dashboard/Dashboard.tsx -> src/components/dashboard/DashboardSidebar.tsx`
@@ -407,16 +407,16 @@ Nodes (5): react, CustomCursor(), FeatureRowProps, StatementSectionProps, useIsM
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `BlogsManagement.tsx`, `constants/property.ts`, `App.tsx`, `StatsOverlay.tsx`, `Button`, `hooks/use-toast.ts`, `TurkishCitizenship.tsx`, `SEOHead.tsx`, `package.json`, `sidebar.tsx`, `MagazineManagement.tsx`, `municipalities.ts`, `Magazine.tsx`, `carousel.tsx`, `Button`, `MapPicker.tsx`, `PropertiesMap.tsx`, `useProperties.ts`, `Form Components`, `utils.ts`, `Charts Data Visualization`, `cn`, `Properties.tsx`, `class-variance-authority`, `RichTextEditor.tsx`, `Property`, `PropertiesManagement.tsx`, `context-menu.tsx`, `Dashboard.tsx`, `menubar.tsx`, `scroll-area.tsx`, `react-i18next`, `input-otp.tsx`, `Partners.tsx`, `RevealOnScroll.tsx`, `Properties.tsx`, `SEOHead.tsx`, `ImageUpload.tsx`, `useCustomOptions.ts`, `dropdown-menu.tsx`, `PropertyCard.tsx`, `breadcrumb.tsx`, `ResponsiveTable.tsx`, `avatar.tsx`, `NotFound.tsx`, `radio-group.tsx`, `progress.tsx`?**
-  _High betweenness centrality (0.146) - this node is a cross-community bridge._
+  _High betweenness centrality (0.151) - this node is a cross-community bridge._
 - **What connects `autoprefixer`, `embla-carousel-auto-scroll`, `eslint` to the rest of the system?**
   _31 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `BlogsManagement.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.14615384615384616 - nodes in this community are weakly interconnected._
-- **Why does `lucide-react` connect `TurkishCitizenship.tsx` to `BlogsManagement.tsx`, `constants/property.ts`, `App.tsx`, `Button`, `hooks/use-toast.ts`, `services/index.ts`, `SEOHead.tsx`, `package.json`, `sidebar.tsx`, `MagazineManagement.tsx`, `municipalities.ts`, `Magazine.tsx`, `carousel.tsx`, `Button`, `MapPicker.tsx`, `PropertiesMap.tsx`, `utils.ts`, `cn`, `Properties.tsx`, `RichTextEditor.tsx`, `Property`, `PropertiesManagement.tsx`, `context-menu.tsx`, `Dashboard.tsx`, `menubar.tsx`, `react-i18next`, `input-otp.tsx`, `Partners.tsx`, `Properties.tsx`, `SEOHead.tsx`, `ImageUpload.tsx`, `dropdown-menu.tsx`, `PropertyCard.tsx`, `breadcrumb.tsx`, `Links.tsx`, `NotFound.tsx`, `radio-group.tsx`, `resizable.tsx`?**
-  _High betweenness centrality (0.138) - this node is a cross-community bridge._
+- **Why does `dependencies` connect `dependencies` to `package.json`?**
+  _High betweenness centrality (0.123) - this node is a cross-community bridge._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.02702702702702703 - nodes in this community are weakly interconnected._
-- **Why does `dependencies` connect `dependencies` to `package.json`?**
-  _High betweenness centrality (0.116) - this node is a cross-community bridge._
+- **Why does `lucide-react` connect `TurkishCitizenship.tsx` to `BlogsManagement.tsx`, `constants/property.ts`, `App.tsx`, `Button`, `hooks/use-toast.ts`, `services/index.ts`, `SEOHead.tsx`, `package.json`, `sidebar.tsx`, `MagazineManagement.tsx`, `municipalities.ts`, `Magazine.tsx`, `carousel.tsx`, `Button`, `MapPicker.tsx`, `PropertiesMap.tsx`, `utils.ts`, `cn`, `Properties.tsx`, `RichTextEditor.tsx`, `Property`, `PropertiesManagement.tsx`, `context-menu.tsx`, `Dashboard.tsx`, `menubar.tsx`, `react-i18next`, `input-otp.tsx`, `Partners.tsx`, `Properties.tsx`, `SEOHead.tsx`, `ImageUpload.tsx`, `dropdown-menu.tsx`, `PropertyCard.tsx`, `breadcrumb.tsx`, `Links.tsx`, `NotFound.tsx`, `radio-group.tsx`, `resizable.tsx`?**
+  _High betweenness centrality (0.121) - this node is a cross-community bridge._
 - **Should `constants/property.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.05975609756097561 - nodes in this community are weakly interconnected._
