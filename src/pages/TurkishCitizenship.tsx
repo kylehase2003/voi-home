@@ -18,22 +18,22 @@ import heroImage from "@/assets/photos/citizenship/flag-ortakoy.webp";
 
 type L = { en: string; ar: string };
 const C = {
-  eyebrow: { en: "Citizenship by investment", ar: "الجنسية عبر الاستثمار" },
-  title: { en: "Applying for Turkish citizenship", ar: "التقديم على الجنسية التركية" },
+  eyebrow: { en: "Citizenship by investment", ar: "الجنسية عن طريق الاستثمار" },
+  title: { en: "Applying for Turkish citizenship", ar: "التقدّم بطلب الجنسية التركية" },
   intro: {
     en: "Buy qualifying property worth at least USD 400,000, keep it for three years, and you, your spouse and your children under 18 can apply for Turkish citizenship. Here is what the passport gives you and every step on the way.",
-    ar: "اشترِ عقاراً مؤهلاً بقيمة لا تقل عن 400,000 دولار أمريكي واحتفظ به ثلاث سنوات، ويمكنك أنت وزوجك وأبناؤك دون الثامنة عشرة التقدم للجنسية التركية. إليك ما يمنحه الجواز وكل خطوة على الطريق.",
+    ar: "اشترِ عقاراً مؤهلاً بقيمة لا تقل عن 400,000 دولار أمريكي واحتفظ به ثلاث سنوات، ليحق لك ولزوجك ولأبنائك دون الثامنة عشرة التقدّم بطلب الجنسية التركية. تعرّف هنا على ما يمنحه الجواز وعلى كل خطوة في الطريق.",
   },
   ctaConsult: { en: "Free consultation", ar: "استشارة مجانية" },
   ctaSteps: { en: "See the steps", ar: "اطلع على الخطوات" },
   whatsappMsg: {
     en: "Hello Voi Home, I would like a free consultation about Turkish citizenship by investment.",
-    ar: "مرحباً فوي هوم، أرغب في استشارة مجانية حول الجنسية التركية عبر الاستثمار.",
+    ar: "مرحباً Voi Home، أرغب في استشارة مجانية بشأن الجنسية التركية عن طريق الاستثمار.",
   },
   benefitsTag: { en: "Why a Turkish passport", ar: "لماذا الجواز التركي" },
-  benefitsTitle: { en: "What citizenship gives you", ar: "ما الذي تمنحك إياه الجنسية" },
+  benefitsTitle: { en: "What citizenship gives you", ar: "ماذا تمنحك الجنسية" },
   needTag: { en: "The requirements", ar: "المتطلبات" },
-  needTitle: { en: "What you need", ar: "ما الذي تحتاجه" },
+  needTitle: { en: "What you need", ar: "ما تحتاج إليه" },
   stepsTag: { en: "The process", ar: "الإجراءات" },
   stepsTitle: { en: "Seven steps, from the first property to the decision", ar: "سبع خطوات، من أول عقار حتى القرار" },
   timeTitle: { en: "How long it takes", ar: "كم تستغرق العملية" },
@@ -84,10 +84,10 @@ const BENEFITS: { icon: typeof Plane; title: L; text: L }[] = [
   },
   {
     icon: Home,
-    title: { en: "No need to live here", ar: "لا حاجة للإقامة" },
+    title: { en: "No need to live here", ar: "لا تُشترط الإقامة" },
     text: {
       en: "There is no requirement to live in Turkey before or after applying through the property route.",
-      ar: "لا يوجد شرط للعيش في تركيا قبل التقديم عبر المسار العقاري أو بعده.",
+      ar: "لا يُشترط العيش في تركيا قبل تقديم الطلب عبر المسار العقاري ولا بعده.",
     },
   },
   {
@@ -95,7 +95,7 @@ const BENEFITS: { icon: typeof Plane; title: L; text: L }[] = [
     title: { en: "Live, work and study", ar: "السكن والعمل والدراسة" },
     text: {
       en: "As a citizen you can live, work and study in Turkey without permits, with the same rights as any Turkish citizen.",
-      ar: "كمواطن يمكنك السكن والعمل والدراسة في تركيا دون تصاريح، بالحقوق نفسها لأي مواطن تركي.",
+      ar: "بصفتك مواطناً، يمكنك السكن والعمل والدراسة في تركيا دون تصاريح، ولك ما لأي مواطن تركي من حقوق.",
     },
   },
   {
@@ -132,19 +132,19 @@ const NEEDS: L[] = [
 ];
 
 const STEPS: { title: L; text: L }[] = [
-  { title: { en: "Choose and check the property", ar: "اختر العقار وافحصه" }, text: { en: "We shortlist homes that qualify and check the title deed, permits and history.", ar: "نختار منازل مؤهلة ونفحص سند الملكية والتراخيص والتاريخ." } },
-  { title: { en: "Tax number and bank account", ar: "الرقم الضريبي والحساب المصرفي" }, text: { en: "Both are quick to arrange, in person or through a representative.", ar: "وكلاهما سريع الترتيب، شخصياً أو عبر ممثل." } },
-  { title: { en: "Transfer the funds", ar: "تحويل الأموال" }, text: { en: "Money is sent and converted through the bank, which issues the documents the file needs.", ar: "تُرسل الأموال وتُصرف عبر المصرف الذي يصدر الوثائق المطلوبة للملف." } },
+  { title: { en: "Choose and check the property", ar: "اختر العقار وافحصه" }, text: { en: "We shortlist homes that qualify and check the title deed, permits and history.", ar: "نختار منازل مؤهلة ونفحص سند الملكية والتراخيص وسجل العقار." } },
+  { title: { en: "Tax number and bank account", ar: "الرقم الضريبي والحساب المصرفي" }, text: { en: "Both are quick to arrange, in person or through a representative.", ar: "كلاهما سريع الإنجاز، شخصياً أو عن طريق ممثل." } },
+  { title: { en: "Transfer the funds", ar: "تحويل الأموال" }, text: { en: "Money is sent and converted through the bank, which issues the documents the file needs.", ar: "تُرسل الأموال ويُجرى صرف العملة عبر المصرف الذي يصدر الوثائق المطلوبة للملف." } },
   { title: { en: "Valuation and title deed", ar: "التقييم وسند الملكية" }, text: { en: "The property is valued and transferred, with the three-year restriction noted on the deed.", ar: "يُقيّم العقار ويُنقل، مع تسجيل قيد السنوات الثلاث على السند." } },
   { title: { en: "Certificate of eligibility", ar: "شهادة الأهلية" }, text: { en: "The land registry confirms that the investment meets the requirements.", ar: "يؤكد السجل العقاري أن الاستثمار يستوفي المتطلبات." } },
-  { title: { en: "Residence permit", ar: "تصريح الإقامة" }, text: { en: "Residence permits are issued for the applicant and family as part of the process.", ar: "تصدر تصاريح الإقامة لمقدم الطلب وعائلته كجزء من الإجراءات." } },
+  { title: { en: "Residence permit", ar: "تصريح الإقامة" }, text: { en: "Residence permits are issued for the applicant and family as part of the process.", ar: "تصدر تصاريح الإقامة لمقدم الطلب وعائلته ضمن الإجراءات." } },
   { title: { en: "Citizenship application", ar: "طلب الجنسية" }, text: { en: "The application is filed, background checks follow, and the authorities decide.", ar: "يُقدم الطلب، ثم يأتي التدقيق الأمني، وتتخذ السلطات القرار." } },
 ];
 
 const COSTS: L[] = [
-  { en: "Title deed fee, usually 4% of the declared value, often shared with the seller", ar: "رسوم سند الملكية، عادة 4% من القيمة المصرح بها، وتُقسم غالباً مع البائع" },
+  { en: "Title deed fee, usually 4% of the declared value, often shared with the seller", ar: "رسوم الطابو، عادة 4% من القيمة المصرح بها، وتُقسم غالباً مع البائع" },
   { en: "VAT on some new properties bought from developers", ar: "ضريبة القيمة المضافة على بعض العقارات الجديدة المشتراة من المطورين" },
-  { en: "Valuation report, translations, notary and legal fees", ar: "تقرير التقييم والترجمات ورسوم الكاتب العدل والرسوم القانونية" },
+  { en: "Valuation report, translations, notary and legal fees", ar: "تقرير التقييم والترجمات ورسوم كاتب العدل والرسوم القانونية" },
   { en: "Residence permit costs and health insurance where required", ar: "تكاليف تصريح الإقامة والتأمين الصحي عند الحاجة" },
 ];
 
@@ -153,7 +153,7 @@ const FAQ: { q: L; a: L }[] = [
   { q: { en: "Can I combine several properties?", ar: "هل يمكنني الجمع بين عدة عقارات؟" }, a: { en: "Yes, as long as each one qualifies and together they reach USD 400,000.", ar: "نعم، بشرط أن يكون كل منها مؤهلاً وأن يبلغ مجموعها 400,000 دولار." } },
   { q: { en: "Can my children over 18 be included?", ar: "هل يمكن إدراج أبنائي فوق الثامنة عشرة؟" }, a: { en: "Not automatically. Children aged 18 or over would need to qualify in their own right.", ar: "ليس تلقائياً. يحتاج الأبناء في الثامنة عشرة فما فوق إلى التأهل بأنفسهم." } },
   { q: { en: "What happens after three years?", ar: "ماذا يحدث بعد ثلاث سنوات؟" }, a: { en: "You may sell the property. Citizenship is not withdrawn simply because the holding period has ended.", ar: "يمكنك بيع العقار، ولا تُسحب الجنسية لمجرد انتهاء فترة الاحتفاظ." } },
-  { q: { en: "Are there routes other than property?", ar: "هل توجد مسارات غير العقار؟" }, a: { en: "Yes, such as bank deposits, government bonds or funds with higher minimum amounts, and job creation. Property remains the most popular route.", ar: "نعم، مثل الودائع المصرفية والسندات الحكومية أو الصناديق بحدود دنيا أعلى، وتوفير فرص العمل. ويبقى العقار المسار الأكثر شعبية." } },
+  { q: { en: "Are there routes other than property?", ar: "هل توجد مسارات غير العقار؟" }, a: { en: "Yes, such as bank deposits, government bonds or funds with higher minimum amounts, and job creation. Property remains the most popular route.", ar: "نعم، مثل الودائع المصرفية والسندات الحكومية أو الصناديق بحدود دنيا أعلى، وتوفير فرص العمل. ويبقى العقار المسار الأكثر رواجاً." } },
 ];
 
 const TurkishCitizenship = () => {

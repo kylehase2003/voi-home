@@ -17,14 +17,14 @@ const CitizenshipBanner = ({ className = "" }: { className?: string }) => {
       <PassportMock mini className="hidden w-16 shrink-0 rotate-[-6deg] transition-transform duration-500 group-hover:rotate-0 sm:block md:w-20" />
       <div className="min-w-0 flex-1">
         <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[1.6px] text-white/70">
-          {isAr ? "الجنسية عبر الاستثمار" : "Citizenship by investment"}
+          {isAr ? "الجنسية عن طريق الاستثمار" : "Citizenship by investment"}
         </div>
         <div className={`text-2xl leading-tight md:text-[30px] ${isAr ? "font-arabic" : "font-serif"}`}>
-          {isAr ? "التقديم على الجنسية التركية" : "Applying for Turkish citizenship"}
+          {isAr ? "التقدّم بطلب الجنسية التركية" : "Applying for Turkish citizenship"}
         </div>
         <p className="mt-2 max-w-xl text-sm text-white/75 md:text-[15px]">
           {isAr
-            ? "مزايا الجواز التركي، وما تحتاجه، والخطوات من أول عقار حتى القرار."
+            ? "مزايا الجواز التركي، وما تحتاج إليه، والخطوات من أول عقار حتى القرار."
             : "What a Turkish passport gives you, what you need, and every step from the first property to the decision."}
         </p>
       </div>

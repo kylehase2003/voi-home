@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { ArrowRight, ArrowUpRight, Map as MapIcon, Search } from "lucide-react";
+import { ArrowRight, Map as MapIcon, Search } from "lucide-react";
 import { COUNTRIES, TURKIYE_CITIES, getDistrictsForCity } from "@/constants/property";
 import { useFilterOptions } from "@/hooks/useFilterOptions";
 import heroBosphorus from "@/assets/photos/hero-bosphorus.webp";
@@ -288,8 +288,8 @@ const ShatterHero = () => {
 
         mm.add("(min-width: 768px)", () => {
           gsap.set(carouselRef.current, { y: 40, opacity: 0 });
-          gsap.set(filterRef.current, { scale: 0.3, opacity: 0 });
-          gsap.set(statementRef.current, { opacity: 0, y: 30, filter: "blur(8px)" });
+          gsap.set(filterRef.current, { y: 24, opacity: 0 });
+          gsap.set(statementRef.current, { opacity: 0, y: 24 });
 
           // No `pin` here - .hero-pin uses CSS position:sticky for that, so
           // ScrollTrigger only has to drive the scrubbed transforms.
@@ -310,14 +310,14 @@ const ShatterHero = () => {
           // tiles and filter follow - no blank beat in between. Everything is
           // in by ~0.55; the empty set at 0.62 adds a short hold before the
           // pin releases (wrapper height is sized to keep this pacing).
-          tl.to(heroImgRef.current, { scale: 0.86, opacity: 0, duration: 0.25, ease: "power1.in" }, 0)
+          tl.to(heroImgRef.current, { opacity: 0, duration: 0.25, ease: "power1.in" }, 0)
             .to(
               statementRef.current,
-              { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.15, ease: "power2.out" },
+              { opacity: 1, y: 0, duration: 0.15, ease: "power2.out" },
               0.14,
             )
             .to(carouselRef.current, { y: 0, opacity: 1, duration: 0.2, ease: "power2.out" }, 0.3)
-            .to(filterRef.current, { scale: 1, opacity: 1, duration: 0.15, ease: "power2.out" }, 0.38)
+            .to(filterRef.current, { y: 0, opacity: 1, duration: 0.15, ease: "power2.out" }, 0.38)
             .set({}, {}, 0.62);
         });
       }, wrapperRef);
@@ -415,34 +415,6 @@ const ShatterHero = () => {
           </div>
         </div>
 
-        {/* Rotating badge, bottom-right */}
-        <a
-          href="/contact"
-          onClick={(e) => {
-            e.preventDefault();
-            navigate("/contact");
-          }}
-          className="absolute bottom-8 right-6 md:right-14 z-10 w-[100px] h-[100px] md:w-[120px] md:h-[120px] hidden md:block opacity-70 hover:opacity-100 transition-opacity"
-        >
-          <svg viewBox="0 0 100 100" className="w-full h-full animate-[spin_12s_linear_infinite]">
-            <defs>
-              <path id="voiSpinPath" d="M 50,50 m -30,0 a 30,30 0 1,1 60,0 a 30,30 0 1,1 -60,0" fill="none" />
-            </defs>
-            <text
-              fontSize="5.2"
-              fill="rgba(255,255,255,0.85)"
-              style={{ fontFamily: GENERAL_SANS, fontWeight: 500 }}
-              className="uppercase"
-              // Arabic letters must stay joined, so no tracking in RTL.
-              letterSpacing={isRTL ? 0 : 3.5}
-            >
-              <textPath href="#voiSpinPath" startOffset="0%">
-                {t("home.badge")}
-              </textPath>
-            </text>
-          </svg>
-          <ArrowUpRight className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-6 w-6 text-white pointer-events-none" />
-        </a>
         </div>
 
         {/* Statement + property filter - desktop only, revealed on scroll alongside the scatter tiles */}
@@ -479,8 +451,8 @@ const ShatterHero = () => {
                 <button
                   key={i}
                   type="button"
-                  aria-label={`Photo ${i + 1}`}
-                  onClick={() => setActive(i)}
+                  aria-label={t("nav.magazine")}
+                  onClick={() => navigate("/magazine")}
                   className="absolute left-1/2 top-1/2 h-[210px] w-[320px] overflow-hidden rounded-[18px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   style={{
                     transform: `translate(calc(-50% + ${slot.x}px), -50%) scale(${slot.scale})`,
@@ -495,6 +467,15 @@ const ShatterHero = () => {
               );
             })}
           </div>
+          <button
+            type="button"
+            onClick={() => navigate("/magazine")}
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground/70 hover:text-burgundy transition-colors"
+            style={{ fontFamily: GENERAL_SANS }}
+          >
+            {t("home.magazineLink")}
+            <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+          </button>
           <div className="flex gap-2">
             {TILES.map((_, i) => (
               <button

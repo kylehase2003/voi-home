@@ -75,6 +75,10 @@ export const SERVICES: ServiceDef[] = [
   { slug: "project-sales-office-setup", category: "project", icon: BriefcaseBusiness, image: imgProjectOffice },
 ];
 
+/** Where a service links to. Citizenship goes to the full citizenship guide. */
+export const serviceHref = (slug: ServiceSlug) =>
+  slug === "citizenship-assistance" ? "/turkish-citizenship" : `/services/${slug}`;
+
 const CONTENT: Record<ServiceLang, Record<ServiceSlug, ServiceContent>> = {
   en: SERVICES_EN,
   ar: SERVICES_AR,

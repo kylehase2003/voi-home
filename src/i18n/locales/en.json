@@ -23,6 +23,7 @@
     "properties": "Properties",
     "propertiesMap": "Map View",
     "blogs": "Journal",
+    "magazine": "Magazine",
     "about": "About",
     "contact": "Contact",
     "contactUs": "Speak with us",
@@ -247,7 +248,8 @@
     "sectionContent": "Content",
     "sectionSystem": "System",
     "viewSite": "View site",
-    "linksPage": "Links page"
+    "linksPage": "Links page",
+    "magazine": "Magazine"
   },
   "maintenance": {
     "title": "Maintenance Mode",
@@ -1240,7 +1242,7 @@
       "goldenHorn": "Golden Horn",
       "bosphorus": "Bosphorus",
       "oldCity": "Old City",
-      "galataТower": "Galata Tower",
+      "galataTower": "Galata Tower",
       "sultanahmetMosque": "Sultanahmet Mosque",
       "topkapiPalace": "Topkapi Palace",
       "hagiaSophia": "Hagia Sophia",
@@ -1321,13 +1323,27 @@
     "ctaTitle": "Let's begin with a conversation."
   },
   "home": {
+    "magazineLink": "Read the magazine",
     "badge": "SPEAK WITH US • VOI HOME • ",
     "statement": {
       "line1": "We see hundreds of homes.",
       "line2": "We recommend only a few."
     },
     "showcase": {
-      "title": "A few homes, currently in our care."
+      "title": "A few homes, currently in our care.",
+      "specs": {
+        "type": "Type",
+        "layout": "Layout",
+        "bedrooms": "Bedrooms",
+        "bathrooms": "Bathrooms",
+        "area": "Area",
+        "status": "Status",
+        "completion": "Completion",
+        "gated": "Gated community",
+        "furnished": "Furnished",
+        "yes": "Yes",
+        "no": "No"
+      }
     },
     "services": {
       "headline": "Beyond the search.",

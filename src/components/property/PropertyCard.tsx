@@ -73,7 +73,7 @@ const statusTranslations: Record<string, Record<string, string>> = {
     available: "متاح",
     sold: "مباع",
     reserved: "محجوز",
-    "under offer": "تحت العرض",
+    "under offer": "قيد التفاوض",
     ready: "جاهز",
     "under construction": "قيد الإنشاء",
     "under_construction": "قيد الإنشاء",

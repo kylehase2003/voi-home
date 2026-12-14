@@ -37,6 +37,7 @@ const staticEntries: SitemapEntry[] = [
   { path: "/blogs", changefreq: "weekly", priority: "0.8" },
   { path: "/faq", changefreq: "monthly", priority: "0.8" },
   { path: "/turkish-citizenship", changefreq: "monthly", priority: "0.9" },
+  { path: "/magazine", changefreq: "monthly", priority: "0.8" },
   // FAQ guides (in code, not the blogs table) - keep in sync with src/data/guides/index.ts (GUIDES)
   ...[
     "turkish-residence-permit-through-property",
@@ -88,6 +89,21 @@ async function fetchDynamicEntries(): Promise<SitemapEntry[]> {
         lastmod: b.updated_at ? String(b.updated_at).slice(0, 10) : today,
         changefreq: "monthly",
         priority: "0.6",
+      });
+    }
+
+    // Magazine issues (table may not exist yet; an error just means none).
+    const { data: issues } = await supabase
+      .from("magazine_issues")
+      .select("slug, updated_at")
+      .eq("is_published", true);
+    for (const i of issues || []) {
+      if (!i.slug) continue;
+      entries.push({
+        path: `/magazine/${i.slug}`,
+        lastmod: i.updated_at ? String(i.updated_at).slice(0, 10) : today,
+        changefreq: "monthly",
+        priority: "0.7",
       });
     }
 

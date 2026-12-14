@@ -9,6 +9,7 @@ import {
   Settings,
   Handshake,
   Star,
+  BookOpen,
   ChevronLeft,
   X
 } from 'lucide-react';
@@ -95,6 +96,7 @@ export function DashboardSidebar({ activeTab, onTabChange }: DashboardSidebarPro
     { title: t('dashboard.overview'), value: 'overview' as DashboardTab, icon: Home },
     { title: t('dashboard.properties'), value: 'properties' as DashboardTab, icon: Building, count: counts.properties },
     { title: t('dashboard.blogs'), value: 'blogs' as DashboardTab, icon: FileText, count: counts.blogs },
+    { title: t('dashboard.magazine'), value: 'magazine' as DashboardTab, icon: BookOpen },
   ];
 
   const contentItems = [

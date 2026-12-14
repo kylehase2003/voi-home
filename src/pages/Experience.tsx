@@ -80,7 +80,7 @@ const Experience = () => {
         <BlogCategoryPicker />
 
         <RevealOnScroll>
-          <section className="py-16 md:py-20 bg-gradient-to-b from-burgundy from-35% to-black text-[#E6E2DA] text-center">
+          <section className="pt-44 md:pt-60 pb-16 md:pb-24 fade-to-burgundy text-[#E6E2DA] text-center">
             <div className="container mx-auto px-4">
               <h2 className={`text-3xl md:text-5xl mb-6 ${isRTL ? "" : "font-serif"}`}>
                 {t("experience.ctaTitle")}

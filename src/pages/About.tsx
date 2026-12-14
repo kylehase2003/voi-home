@@ -127,7 +127,7 @@ const About = () => {
             role="Title, Voi Home"
             /> */}
 
-        <section className="py-20 md:py-28 bg-gradient-to-b from-burgundy from-35% to-black text-[#E6E2DA] text-center">
+        <section className="pt-44 md:pt-60 pb-16 md:pb-24 fade-to-burgundy text-[#E6E2DA] text-center">
           <div className="container mx-auto px-6">
             <RevealOnScroll>
               <h2 className={`text-3xl md:text-5xl mb-8 max-w-2xl mx-auto ${isRTL ? "font-arabic" : "font-serif"}`}>

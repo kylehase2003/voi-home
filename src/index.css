@@ -81,12 +81,12 @@ All colors MUST be HSL.
     --olive: 0 0% 0%;
     --gold: 0 0% 0%;
     --cream: 40 25% 95%;
-    /* Brand accents (client palette): Deep Burgundy #5D1E21, dark olive green #3E4328 (was emerald #154230; client found it too bright) */
+    /* Brand accents (client palette): Deep Burgundy #5D1E21, black (was dark olive green #3E4328, earlier emerald #154230; client asked for black) */
     --burgundy: 357 51% 24%;
-    --evergreen: 72 24% 15%;
+    --evergreen: 0 0% 0%;
     --luxury-black: 0 0% 11%;
 
-    --gradient-hero: linear-gradient(135deg, hsl(var(--olive)) 0%, hsl(57 22% 25%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(var(--olive)) 0%, hsl(0 0% 12%) 100%);
     --gradient-gold: linear-gradient(135deg, hsl(0 0% 0%) 0%, hsl(0 0% 22%) 100%);
     --shadow-luxury: 0 10px 40px -10px hsl(var(--olive) / 0.3);
     --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -161,7 +161,7 @@ All colors MUST be HSL.
   html[lang="ar"] *,
   [lang="ar"],
   .arabic-text {
-    font-family: 'SST Arabic', 'Scheherazade New', Arial, sans-serif !important;
+    font-family: 'IBM Plex Sans Arabic', 'SST Arabic', Tahoma, sans-serif !important;
   }
 
   /* Headings use serif font - but not for Arabic */
@@ -172,6 +172,12 @@ All colors MUST be HSL.
   html:not([lang="ar"]) h5, 
   html:not([lang="ar"]) h6 {
     @apply font-serif;
+    font-weight: 500;
+  }
+
+  /* Cormorant is delicate at regular weight; give serif text a touch more body. */
+  html:not([lang="ar"]) .font-serif:not([class*="font-light"]):not([class*="font-bold"]):not([class*="font-semibold"]) {
+    font-weight: 500;
   }
 
   blockquote, .quote {
@@ -671,4 +677,32 @@ All colors MUST be HSL.
 @keyframes coming-soon-drift {
   from { transform: scale(1.05) translate3d(0, 0, 0); }
   to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+}
+
+/* Closing sections: a long, eased fade from the page colour into burgundy,
+   then burgundy into black. The white layer fades out on an ease curve so
+   there is no visible band where the colours meet. */
+.fade-to-burgundy {
+  background:
+    linear-gradient(to bottom,
+      hsl(var(--background) / 1) 0%,
+      hsl(var(--background) / 0.97) 5%,
+      hsl(var(--background) / 0.9) 10%,
+      hsl(var(--background) / 0.79) 15%,
+      hsl(var(--background) / 0.65) 20%,
+      hsl(var(--background) / 0.5) 25%,
+      hsl(var(--background) / 0.35) 30%,
+      hsl(var(--background) / 0.21) 35%,
+      hsl(var(--background) / 0.1) 40%,
+      hsl(var(--background) / 0.03) 45%,
+      hsl(var(--background) / 0) 50%),
+    linear-gradient(in oklab to bottom,
+      hsl(var(--burgundy)) 0%,
+      hsl(var(--burgundy)) 55%,
+      #000 100%);
+}
+
+/* See main.tsx: no hover reactions while the page is moving. */
+html.is-scrolling body * {
+  pointer-events: none !important;
 }

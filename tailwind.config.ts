@@ -15,7 +15,7 @@ export default {
   	extend: {
   		fontFamily: {
   			sans: [
-  				'Crimson Text',
+  				'General Sans',
   				'ui-sans-serif',
   				'system-ui',
   				'sans-serif',
@@ -25,7 +25,7 @@ export default {
   				'Noto Color Emoji'
   			],
   			serif: [
-  				'Montserrat',
+  				'Cormorant Garamond',
   				'ui-serif',
   				'Georgia',
   				'Cambria',
@@ -34,12 +34,12 @@ export default {
   				'serif'
   			],
   			quote: [
-  				'Crimson Text',
+  				'Cormorant Garamond',
   				'serif'
   			],
   			arabic: [
+  				'IBM Plex Sans Arabic',
   				'SST Arabic',
-  				'Scheherazade New',
   				'Arial',
   				'sans-serif'
   			],

@@ -7,6 +7,7 @@ import SEOHead, { ORG_ID, SITE_URL } from "@/components/SEOHead";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import ServiceCard from "@/components/services/ServiceCard";
 import ServicesCta from "@/components/services/ServicesCta";
+import CitizenshipBanner from "@/components/citizenship/CitizenshipBanner";
 import { Button } from "@/components/ui/button";
 import { SERVICES, findService, getServiceContent } from "@/data/services";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -164,6 +165,12 @@ const ServiceDetail = () => {
               <RevealOnScroll className="mt-6 flex gap-3 rounded-2xl bg-muted/60 px-5 py-4 text-sm leading-[1.6] text-muted-foreground">
                 <Info className="h-4 w-4 shrink-0 mt-0.5" />
                 <p>{content.note}</p>
+              </RevealOnScroll>
+            )}
+
+            {service.slug === "citizenship-assistance" && (
+              <RevealOnScroll className="mt-10">
+                <CitizenshipBanner />
               </RevealOnScroll>
             )}
           </div>

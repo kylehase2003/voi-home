@@ -21,7 +21,7 @@ export interface Municipality {
 
 export const MUNICIPALITIES: Municipality[] = [
   { blogSlug: "besiktas", image: besiktas, name: { en: "Beşiktaş", ar: "بشكتاش", ru: "Бешикташ" } },
-  { blogSlug: "sariyer", image: sariyer, name: { en: "Sarıyer", ar: "صاريير", ru: "Сарыер" } },
+  { blogSlug: "sariyer", image: sariyer, name: { en: "Sarıyer", ar: "ساريير", ru: "Сарыер" } },
   { blogSlug: "beyoglu", image: beyoglu, name: { en: "Beyoğlu", ar: "بيوغلو", ru: "Бейоглу" } },
   { blogSlug: "sisli", image: sisli, name: { en: "Şişli", ar: "شيشلي", ru: "Шишли" } },
   { blogSlug: "fatih", image: fatih, name: { en: "Fatih", ar: "الفاتح", ru: "Фатих" } },

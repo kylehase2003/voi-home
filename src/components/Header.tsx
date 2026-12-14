@@ -21,8 +21,10 @@ const Header = () => {
   const navigation = [
     { name: t("nav.home"), href: "/" },
     { name: t("nav.properties"), href: "/properties" },
+    { name: t("nav.turkishCitizenship"), href: "/turkish-citizenship" },
     { name: t("nav.services"), href: "/services" },
     { name: t("nav.blogs"), href: "/blogs" },
+    { name: t("nav.magazine"), href: "/magazine" },
     { name: t("nav.about"), href: "/about" },
   ];
 

@@ -102,7 +102,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       {
         n: 13,
         q: { en: "Can I purchase property in Turkey without having a residence permit?", ar: "هل يمكنني شراء عقار في تركيا دون امتلاك إقامة؟" },
-        a: { en: "Yes. Foreign nationals do not need a residence permit as a precondition for purchasing property in Turkey.", ar: "نعم، لا يُشترط امتلاك إقامة تركية مسبقاً لشراء العقار من قبل الأجانب المؤهلين للتملك." },
+        a: { en: "Yes. Foreign nationals do not need a residence permit as a precondition for purchasing property in Turkey.", ar: "نعم، لا يُشترط على الأجانب المؤهلين للتملك امتلاك إقامة تركية مسبقاً لشراء العقار." },
         link: { kind: "guide", href: "/blog/turkish-residence-permit-through-property" },
       },
     ],
@@ -120,19 +120,19 @@ export const FAQ_SECTIONS: FaqSection[] = [
       {
         n: 15,
         q: { en: "What documents are required to purchase property in Turkey?", ar: "ما الوثائق المطلوبة لشراء عقار في تركيا؟" },
-        a: { en: "Generally, buyers need a valid passport, tax identification number and other transaction documents. Additional requirements may apply depending on the property and buyer.", ar: "يحتاج المشتري عادةً إلى جواز سفر ساري ورقم ضريبي ووثائق المعاملة، وقد تُطلب مستندات إضافية بحسب العقار والمشتري." },
+        a: { en: "Generally, buyers need a valid passport, tax identification number and other transaction documents. Additional requirements may apply depending on the property and buyer.", ar: "يحتاج المشتري عادةً إلى جواز سفر سارٍ ورقم ضريبي ووثائق المعاملة، وقد تُطلب مستندات إضافية بحسب العقار والمشتري." },
         link: { kind: "guide", href: "/blog/how-to-buy-property-in-turkey-as-a-foreigner" },
       },
       {
         n: 16,
         q: { en: "What is a Tapu, and why is it important?", ar: "ما هو الطابو، ولماذا يُعد مهماً؟" },
-        a: { en: "Tapu is the official title deed proving property ownership. Legal ownership is transferred through registration at the Land Registry Directorate.", ar: "الطابو هو سند الملكية الرسمي الذي يثبت ملكية العقار، وتُنقل الملكية قانونياً عبر التسجيل في دائرة السجل العقاري." },
+        a: { en: "Tapu is the official title deed proving property ownership. Legal ownership is transferred through registration at the Land Registry Directorate.", ar: "الطابو هو سند الملكية الرسمي الذي يثبت ملكية العقار، وتُنقل الملكية قانونياً بالتسجيل في دائرة الطابو (السجل العقاري)." },
         link: { kind: "guide", href: "/blog/tapu-title-deed-turkey-explained" },
       },
       {
         n: 17,
         q: { en: "How long does the property purchasing process take?", ar: "كم تستغرق عملية شراء العقار؟" },
-        a: { en: "The process can take a few days or longer, depending on document preparation, payment procedures and Land Registry requirements.", ar: "قد تستغرق العملية بضعة أيام أو أكثر، بحسب تجهيز الوثائق وإجراءات الدفع ومتطلبات دائرة السجل العقاري." },
+        a: { en: "The process can take a few days or longer, depending on document preparation, payment procedures and Land Registry requirements.", ar: "قد تستغرق العملية بضعة أيام أو أكثر، بحسب تجهيز الوثائق وإجراءات الدفع ومتطلبات دائرة الطابو." },
         link: { kind: "guide", href: "/blog/how-to-buy-property-in-turkey-as-a-foreigner" },
       },
       {
@@ -168,7 +168,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       {
         n: 22,
         q: { en: "Can I obtain Turkish citizenship through property investment?", ar: "هل يمكن الحصول على الجنسية التركية عن طريق الاستثمار العقاري؟" },
-        a: { en: "Yes. Foreign investors may qualify for Turkish citizenship by purchasing eligible real estate and fulfilling the applicable investment and legal requirements.", ar: "نعم، قد يتأهل المستثمر الأجنبي للجنسية عبر شراء عقار مستوفٍ للشروط والالتزام بالمتطلبات الاستثمارية والقانونية." },
+        a: { en: "Yes. Foreign investors may qualify for Turkish citizenship by purchasing eligible real estate and fulfilling the applicable investment and legal requirements.", ar: "نعم، قد يتأهل المستثمر الأجنبي للجنسية بشراء عقار مستوفٍ للشروط والالتزام بالمتطلبات الاستثمارية والقانونية." },
         link: { kind: "guide", href: "/blog/turkish-citizenship-by-investment-2026" },
       },
       {
@@ -222,7 +222,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       {
         n: 30,
         q: { en: "Which areas in Istanbul offer good investment opportunities?", ar: "ما المناطق التي توفر فرصاً استثمارية جيدة في إسطنبول؟" },
-        a: { en: "Opportunities vary across the city. Established central districts and developing areas with infrastructure improvements may offer different investment advantages.", ar: "تختلف الفرص بين مناطق المدينة؛ فقد تتميز الأحياء المركزية الراسخة بخصائص معينة، بينما تقدم المناطق النامية فرصاً مرتبطة بتطور البنية التحتية." },
+        a: { en: "Opportunities vary across the city. Established central districts and developing areas with infrastructure improvements may offer different investment advantages.", ar: "تختلف الفرص بين مناطق المدينة؛ فقد تتميز الأحياء المركزية العريقة بخصائص معينة، بينما تقدم المناطق النامية فرصاً مرتبطة بتطور البنية التحتية." },
         link: { kind: "guide", href: "/blog/investing-in-istanbul-real-estate" },
       },
       {
@@ -281,7 +281,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       },
       {
         n: 39,
-        q: { en: "What is Aidat in Turkish residential complexes?", ar: "ما المقصود برسوم الـ Aidat في المجمعات السكنية؟" },
+        q: { en: "What is Aidat in Turkish residential complexes?", ar: "ما المقصود برسوم الآيدات (Aidat) في المجمعات السكنية؟" },
         a: { en: "Aidat refers to monthly management fees covering shared facilities, maintenance, security and common-area services.", ar: "هي رسوم الإدارة الشهرية التي تغطي الخدمات المشتركة والصيانة والأمن والعناية بالمناطق والمرافق العامة." },
         link: { kind: "guide", href: "/blog/renting-out-your-property-in-turkey" },
       },
@@ -354,7 +354,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       {
         n: 49,
         q: { en: "Do I need a car to live in Istanbul?", ar: "هل أحتاج إلى سيارة للعيش في إسطنبول؟" },
-        a: { en: "Not necessarily. Many neighborhoods are well connected by public transportation, although having a car can be useful depending on your location and lifestyle.", ar: "ليس بالضرورة؛ فالكثير من المناطق متصلة جيداً بالمواصلات العامة، لكن السيارة قد تكون مفيدة بحسب مكان السكن ونمط الحياة." },
+        a: { en: "Not necessarily. Many neighborhoods are well connected by public transportation, although having a car can be useful depending on your location and lifestyle.", ar: "ليس بالضرورة؛ فكثير من المناطق متصلة جيداً بالمواصلات العامة، لكن السيارة قد تكون مفيدة بحسب مكان السكن ونمط الحياة." },
         link: { kind: "guide", href: "/blog/daily-life-in-istanbul" },
       },
       {

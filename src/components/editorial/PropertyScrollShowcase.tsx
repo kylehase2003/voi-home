@@ -18,17 +18,19 @@ const PropertyScrollShowcase = () => {
   const { properties, loading } = useProperties();
   const featured = properties.slice(0, 3);
   // On desktop the hovered home grows and steps forward while the others
-  // shrink back to the small size; leaving the row returns to the middle one.
+  // shrink back; leaving the row returns to the middle one. Sizes change with
+  // transforms only, so the layout (and the button below) never moves.
   const middle = Math.floor(featured.length / 2);
   const [active, setActive] = useState(middle);
-  const cols = featured.map((_, i) => (i === active ? "1.45fr" : "1fr")).join(" ");
+  // Ignore hover changes caused by the page scrolling under a resting cursor.
+  const scrolling = () => document.documentElement.classList.contains("is-scrolling");
 
   if (loading || featured.length === 0) return null;
 
   return (
     <section className="bg-background py-14 md:py-20">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-8 md:mb-12 max-w-xl mx-auto" style={{ fontFamily: GENERAL_SANS }}>
+        <div className="text-center mb-10 md:mb-24 max-w-xl mx-auto" style={{ fontFamily: GENERAL_SANS }}>
           <div className="text-xs font-medium uppercase tracking-[1.5px] text-muted-foreground mb-4">
             {t("hero.eyebrow")}
           </div>
@@ -37,9 +39,8 @@ const PropertyScrollShowcase = () => {
           </h2>
         </div>
 
-        <div className={`-mx-4 px-4 flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2 md:mx-0 md:px-0 md:grid md:items-center md:gap-6 lg:gap-10 md:overflow-visible md:max-w-6xl md:mx-auto md:[grid-template-columns:var(--cols)] md:transition-[grid-template-columns] md:duration-700 md:ease-[cubic-bezier(0.22,1,0.36,1)]`}
-          style={{ ["--cols" as string]: cols }}
-          onMouseLeave={() => setActive(middle)}>
+        <div className={`-mx-4 px-4 flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2 md:mx-0 md:px-0 md:grid md:items-center md:gap-6 lg:gap-10 md:overflow-visible md:max-w-6xl md:mx-auto md:grid-cols-3`}
+          onMouseLeave={() => !scrolling() && setActive(middle)}>
           {featured.map((property, i) => (
             <RevealOnScroll
               key={property.id}
@@ -47,20 +48,20 @@ const PropertyScrollShowcase = () => {
               className="snap-start shrink-0 w-[78%] sm:w-[45%] md:w-auto"
             >
               <div
-                onMouseEnter={() => setActive(i)}
+                onMouseEnter={() => !scrolling() && setActive(i)}
                 className={`relative transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   i === active
-                    ? "md:z-10 md:-translate-y-4 md:scale-[1.03] md:drop-shadow-[0_30px_40px_rgba(29,27,24,0.22)]"
-                    : "md:z-0 md:translate-y-0 md:scale-[0.97] md:opacity-75"
+                    ? "md:z-10 md:-translate-y-3 md:scale-[1.12] md:drop-shadow-[0_30px_40px_rgba(29,27,24,0.22)]"
+                    : "md:z-0 md:translate-y-0 md:scale-[0.9] md:opacity-75"
                 }`}
               >
-                <PropertyCardMinimal property={property} />
+                <PropertyCardMinimal property={property} hoverSpecs />
               </div>
             </RevealOnScroll>
           ))}
         </div>
 
-        <div className="text-center mt-8 md:mt-10">
+        <div className="text-center mt-10 md:mt-20">
           <Link to="/properties">
             <Button className="rounded-full bg-foreground hover:bg-foreground/85 text-background px-7">
               {t("hero.exploreProperties")}

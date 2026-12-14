@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import RevealOnScroll from "@/components/RevealOnScroll";
-import { SERVICES, getServiceContent } from "@/data/services";
+import { SERVICES, getServiceContent, serviceHref } from "@/data/services";
 
 interface ServicesIndexProps {
   headline: string;
@@ -52,7 +52,7 @@ const ServicesIndex = ({ headline, subheadline }: ServicesIndexProps) => {
       <div className="absolute inset-x-0 bottom-0 h-28 md:h-36 bg-background pointer-events-none" />
       <div className="absolute inset-x-0 bottom-0 h-28 md:h-36 pointer-events-none" style={fadeOutStyle} />
 
-      <RevealOnScroll className="relative px-6 md:px-14 pb-12 md:pb-16 text-center">
+      <RevealOnScroll className="relative px-6 md:px-14 pb-12 md:pb-10 text-center">
         <h3 className={`text-2xl md:text-4xl leading-[1.15] tracking-[-1px] max-w-2xl mx-auto text-white ${serif}`}>
           {headline}
         </h3>
@@ -60,12 +60,12 @@ const ServicesIndex = ({ headline, subheadline }: ServicesIndexProps) => {
       </RevealOnScroll>
 
       <div
-        className="relative mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[1fr_1.1fr] md:gap-16 md:px-10"
+        className="relative mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[1fr_1.15fr] md:items-center md:gap-14 md:px-10"
         onMouseLeave={() => setPaused(false)}
       >
         {/* Photo (desktop) */}
         <RevealOnScroll className="relative hidden md:block">
-          <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-[24px] bg-white/5">
+          <div className="relative h-[min(64vh,560px)] overflow-hidden rounded-[24px] bg-white/5">
             {SERVICES.map((s, i) => (
               <img
                 key={s.slug}
@@ -86,7 +86,7 @@ const ServicesIndex = ({ headline, subheadline }: ServicesIndexProps) => {
                 <div className={`text-2xl text-white ${serif}`}>{activeContent.name}</div>
               </div>
               <Link
-                to={`/services/${activeService.slug}`}
+                to={serviceHref(activeService.slug)}
                 aria-label={activeContent.name}
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-black transition-transform duration-300 hover:scale-105"
               >
@@ -107,6 +107,7 @@ const ServicesIndex = ({ headline, subheadline }: ServicesIndexProps) => {
                   key={s.slug}
                   className="relative border-b border-white/10"
                   onMouseEnter={() => {
+                    if (document.documentElement.classList.contains("is-scrolling")) return;
                     setActive(i);
                     setPaused(true);
                   }}
@@ -115,13 +116,13 @@ const ServicesIndex = ({ headline, subheadline }: ServicesIndexProps) => {
                     type="button"
                     onClick={() => setActive(i)}
                     aria-expanded={isActive}
-                    className="group flex w-full items-baseline gap-5 py-5 text-start md:py-6"
+                    className="group flex w-full items-baseline gap-5 py-5 text-start md:py-[11px]"
                   >
                     <span className={`w-7 shrink-0 font-mono text-xs transition-colors duration-500 ${isActive ? "text-[#c98a93]" : "text-white/30"}`}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span
-                      className={`flex-1 text-[22px] md:text-[28px] leading-[1.15] tracking-[-0.6px] transition-all duration-500 ${serif} ${
+                      className={`flex-1 text-[22px] md:text-[24px] leading-[1.15] tracking-[-0.6px] transition-all duration-500 ${serif} ${
                         isActive ? "text-white translate-x-1 rtl:-translate-x-1" : "text-white/40 group-hover:text-white/70"
                       }`}
                     >
@@ -141,12 +142,12 @@ const ServicesIndex = ({ headline, subheadline }: ServicesIndexProps) => {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <div className="ps-12 pb-6">
+                      <div className="ps-12 pb-6 md:pb-3">
                         <img src={s.image} alt="" loading="lazy" className="mb-5 aspect-[16/10] w-full rounded-2xl object-cover md:hidden" />
-                        <p className="max-w-md text-[15px] leading-[1.7] text-white/60">{c.short}</p>
+                        <p className="max-w-md text-[15px] leading-[1.6] text-white/60">{c.short}</p>
                         <Link
-                          to={`/services/${s.slug}`}
-                          className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-white/80"
+                          to={serviceHref(s.slug)}
+                          className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-white/80"
                         >
                           {t("home.servicesIndex.explore")}
                           <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -173,7 +174,7 @@ const ServicesIndex = ({ headline, subheadline }: ServicesIndexProps) => {
 
           <Link
             to="/services"
-            className="mt-10 inline-flex h-12 items-center gap-2 rounded-full border border-white/25 px-6 text-[15px] font-medium text-white transition-colors hover:bg-white hover:text-black"
+            className="mt-7 inline-flex h-12 items-center gap-2 rounded-full border border-white/25 px-6 text-[15px] font-medium text-white transition-colors hover:bg-white hover:text-black"
           >
             {t("home.servicesIndex.viewAll")}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" />

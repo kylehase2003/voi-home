@@ -17,11 +17,13 @@ import PartnersManagement from './PartnersManagement';
 import TeamManagement from './TeamManagement';
 import ContactSubmissions from './ContactSubmissions';
 import MaintenanceSettings from './MaintenanceSettings';
+import MagazineManagement from './MagazineManagement';
 
 export type DashboardTab = 
   | 'overview'
   | 'properties'
   | 'blogs'
+  | 'magazine'
   | 'testimonials'
   | 'partners'
   | 'team'
@@ -32,6 +34,7 @@ const tabTitles: Record<DashboardTab, string> = {
   'overview': 'dashboard.overview',
   'properties': 'dashboard.properties',
   'blogs': 'dashboard.blogs',
+  'magazine': 'dashboard.magazine',
   'testimonials': 'dashboard.testimonials',
   'partners': 'dashboard.partners',
   'team': 'dashboard.team',
@@ -97,6 +100,9 @@ const DashboardContent = ({ activeTab, setActiveTab }: {
           </TabsContent>
           <TabsContent value="blogs" className="mt-0">
             <BlogsManagement />
+          </TabsContent>
+          <TabsContent value="magazine" className="mt-0">
+            <MagazineManagement />
           </TabsContent>
           <TabsContent value="testimonials" className="mt-0">
             <TestimonialsManagement />

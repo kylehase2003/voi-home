@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { getServiceContent, type ServiceDef } from "@/data/services";
+import { getServiceContent, serviceHref, type ServiceDef } from "@/data/services";
 import { whatsappLink } from "@/lib/whatsapp";
 
 interface ServiceCardProps {
@@ -18,7 +18,7 @@ const ServiceCard = ({ service, compact = false }: ServiceCardProps) => {
   const isRTL = i18n.language === "ar";
   const content = getServiceContent(service.slug, i18n.language);
   const Icon = service.icon;
-  const href = `/services/${service.slug}`;
+  const href = serviceHref(service.slug);
 
   return (
     <article className="group h-full flex flex-col rounded-2xl bg-card border border-border/70 overflow-hidden transition-shadow duration-300 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.25)]">

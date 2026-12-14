@@ -37,7 +37,7 @@ const PhotoScroller = ({ items }: PhotoScrollerProps) => {
   const scrollByPage = (dir: 1 | -1) => {
     const el = trackRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir * Math.max(el.clientWidth * 0.8, 280), behavior: "smooth" });
+    el.scrollBy({ left: dir * (el.clientWidth + 16), behavior: "smooth" });
   };
 
   // Mouse drag-to-scroll on desktop. Touch devices use native scrolling.
@@ -98,6 +98,9 @@ const PhotoScroller = ({ items }: PhotoScrollerProps) => {
         </div>
       </div>
 
+      {/* Kept inside the page margins, lined up with the heading, so there is
+          white space on both sides instead of cards running off the screen. */}
+      <div className="container mx-auto px-4">
       <div
         ref={trackRef}
         dir="ltr"
@@ -107,14 +110,14 @@ const PhotoScroller = ({ items }: PhotoScrollerProps) => {
         onPointerUp={endDrag}
         onPointerLeave={endDrag}
         onClickCapture={onClickCapture}
-        className="flex gap-4 overflow-x-auto snap-x snap-mandatory overscroll-x-contain px-4 md:px-[max(1rem,calc((100vw-1400px)/2+2rem))] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:cursor-grab md:active:cursor-grabbing select-none"
+        className="flex gap-4 overflow-x-auto snap-x snap-mandatory overscroll-x-contain rounded-2xl pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:cursor-grab md:active:cursor-grabbing select-none"
       >
         {items.map((item) => (
           <Link
             key={item.blogSlug}
             to={`/blog/${item.blogSlug}`}
             draggable={false}
-            className="group relative block w-[72vw] sm:w-[300px] md:w-[320px] h-[360px] md:h-[420px] rounded-2xl overflow-hidden shrink-0 snap-start"
+            className="group relative block w-[78%] sm:w-[calc((100%-16px)/2)] md:w-[calc((100%-32px)/3)] xl:w-[calc((100%-48px)/4)] h-[360px] md:h-[420px] rounded-2xl overflow-hidden shrink-0 snap-start"
           >
             <img
               src={item.image}
@@ -142,8 +145,7 @@ const PhotoScroller = ({ items }: PhotoScrollerProps) => {
             </div>
           </Link>
         ))}
-        {/* End spacer so the last card can snap fully into view with matching gutter. */}
-        <div className="shrink-0 w-px" aria-hidden="true" />
+      </div>
       </div>
     </section>
   );

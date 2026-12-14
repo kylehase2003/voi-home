@@ -9,6 +9,8 @@ import OptimizedImage from "@/components/OptimizedImage";
 interface PropertyCardMinimalProps {
   property: Property;
   animationDelay?: number;
+  /** Show a panel of specifications over the photo on hover (home showcase). */
+  hoverSpecs?: boolean;
 }
 
 const propertyTypeTranslations: Record<string, Record<string, string>> = {
@@ -71,7 +73,7 @@ const locationTranslations: Record<string, Record<string, string>> = {
 // (title/price, location/specs), matching the rest of the site's
 // serif-heading, generous-whitespace language instead of a generic
 // real-estate-template look.
-const PropertyCardMinimal = ({ property, animationDelay = 0 }: PropertyCardMinimalProps) => {
+const PropertyCardMinimal = ({ property, animationDelay = 0, hoverSpecs = false }: PropertyCardMinimalProps) => {
   const { t, i18n } = useTranslation();
 
   const getTranslatedPropertyType = (type: string) => {
@@ -99,6 +101,20 @@ const PropertyCardMinimal = ({ property, animationDelay = 0 }: PropertyCardMinim
   const mainImage = property.images && property.images[0] ? property.images[0] : apartmentImage;
   const isRTL = i18n.language === "ar";
 
+  const specs = hoverSpecs
+    ? ([
+        property.layout && [t("home.showcase.specs.layout"), property.layout],
+        property.bedrooms && [t("home.showcase.specs.bedrooms"), String(property.bedrooms)],
+        property.bathrooms && [t("home.showcase.specs.bathrooms"), String(property.bathrooms)],
+        property.area_sqm && [t("home.showcase.specs.area"), `${property.area_sqm.toLocaleString()} m²`],
+        property.construction_status && [t("home.showcase.specs.status"), getTranslatedConstructionStatus(property.construction_status)],
+        property.completion_date && [t("home.showcase.specs.completion"), property.completion_date],
+        property.gated_community && [t("home.showcase.specs.gated"), t("home.showcase.specs.yes")],
+        property.furnished !== null && property.furnished !== undefined &&
+          [t("home.showcase.specs.furnished"), property.furnished ? t("home.showcase.specs.yes") : t("home.showcase.specs.no")],
+      ].filter(Boolean) as [string, string][]).slice(0, 6)
+    : [];
+
   return (
     <Link
       to={`/property/${property.slug}`}
@@ -120,12 +136,25 @@ const PropertyCardMinimal = ({ property, animationDelay = 0 }: PropertyCardMinim
         )}
 
         {property.construction_status && (
-          <div className="absolute bottom-4 left-4 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium uppercase tracking-[1px] whitespace-nowrap">
+          <div className={`absolute bottom-4 left-4 px-3 py-1.5 rounded-full transition-opacity duration-300 ${specs.length > 0 ? "group-hover:opacity-0" : ""} bg-black/40 backdrop-blur-md text-white text-[11px] font-medium uppercase tracking-[1px] whitespace-nowrap`}>
             {getTranslatedConstructionStatus(property.construction_status)}
           </div>
         )}
 
-        <div className="absolute bottom-4 right-4 h-10 w-10 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-sm transition-colors duration-300 group-hover:bg-burgundy">
+        {specs.length > 0 && (
+          <div className={`absolute inset-0 z-[1] flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/55 to-black/10 p-5 pb-16 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100 ${isRTL ? "font-arabic" : ""}`}>
+            <dl className="grid grid-cols-2 gap-x-5 gap-y-3 translate-y-3 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0">
+              {specs.map(([label, value]) => (
+                <div key={label} className="border-t border-white/20 pt-2">
+                  <dt className="text-[10px] uppercase tracking-[1.2px] text-white/60">{label}</dt>
+                  <dd className="mt-0.5 text-[15px] text-white line-clamp-1">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+
+        <div className="absolute z-[2] bottom-4 right-4 h-10 w-10 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-sm transition-colors duration-300 group-hover:bg-burgundy">
           <ArrowUpRight className="h-4 w-4 text-foreground transition-colors group-hover:text-white" />
         </div>
       </div>
