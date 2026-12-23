@@ -6,12 +6,12 @@
 - Unclassified: 13 file(s) not represented in the graph (top: (none) 5, .css 2, .lock 1)
 
 ## Summary
-- 1316 nodes · 3302 edges · 81 communities (61 shown, 20 thin omitted)
+- 1316 nodes · 3303 edges · 81 communities (61 shown, 20 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 8 edges (avg confidence: 0.82)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `141bca67`
+- Built from commit: `76960b17`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -376,16 +376,16 @@ Nodes (17): @radix-ui/react-avatar, @radix-ui/react-hover-card, @radix-ui/react-
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `react` connect `react` to `PropertiesManagement.tsx`, `App.tsx`, `StatsOverlay.tsx`, `Experience.tsx`, `hooks/use-toast.ts`, `TurkishCitizenship.tsx`, `react-router-dom`, `package.json`, `sidebar.tsx`, `command.tsx`, `Magazine.tsx`, `carousel.tsx`, `MapPicker.tsx`, `PropertiesMap.tsx`, `useProperties.ts`, `Form Components`, `ShatterHero.tsx`, `Charts Data Visualization`, `cn`, `QuickFilterBar.tsx`, `RichTextEditor.tsx`, `lucide-react`, `Dashboard.tsx`, `navigation-menu.tsx`, `useCustomOptions.ts`, `SEOHead.tsx`, `input-otp.tsx`, `MultiSelectCheckbox.tsx`, `CustomVideoPlayer.tsx`, `StatementSection.tsx`, `react-i18next`, `FaqList.tsx`, `ErrorBoundary.tsx`, `breadcrumb.tsx`, `Property`?**
-  _High betweenness centrality (0.158) - this node is a cross-community bridge._
+  _High betweenness centrality (0.149) - this node is a cross-community bridge._
 - **What connects `autoprefixer`, `embla-carousel-auto-scroll`, `eslint` to the rest of the system?**
   _31 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `PropertiesManagement.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.056129032258064517 - nodes in this community are weakly interconnected._
-- **Why does `lucide-react` connect `lucide-react` to `PropertiesManagement.tsx`, `App.tsx`, `Experience.tsx`, `hooks/use-toast.ts`, `services/index.ts`, `TurkishCitizenship.tsx`, `react-router-dom`, `package.json`, `sidebar.tsx`, `Faq.tsx`, `command.tsx`, `Magazine.tsx`, `carousel.tsx`, `Button`, `MapPicker.tsx`, `PropertiesMap.tsx`, `ShatterHero.tsx`, `cn`, `QuickFilterBar.tsx`, `RichTextEditor.tsx`, `Dashboard.tsx`, `navigation-menu.tsx`, `RestoreHiddenOptions.tsx`, `SEOHead.tsx`, `input-otp.tsx`, `MultiSelectCheckbox.tsx`, `CustomVideoPlayer.tsx`, `StatementSection.tsx`, `react-i18next`, `FaqList.tsx`, `ErrorBoundary.tsx`, `breadcrumb.tsx`, `Property`, `react`?**
-  _High betweenness centrality (0.131) - this node is a cross-community bridge._
+- **Why does `dependencies` connect `dependencies` to `package.json`?**
+  _High betweenness centrality (0.123) - this node is a cross-community bridge._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.02702702702702703 - nodes in this community are weakly interconnected._
-- **Why does `dependencies` connect `dependencies` to `package.json`?**
-  _High betweenness centrality (0.122) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `PropertiesManagement.tsx`, `hooks/use-toast.ts`, `sidebar.tsx`, `command.tsx`, `Magazine.tsx`, `carousel.tsx`, `Form Components`, `Charts Data Visualization`, `QuickFilterBar.tsx`, `lucide-react`, `Dashboard.tsx`, `navigation-menu.tsx`, `input-otp.tsx`, `MultiSelectCheckbox.tsx`, `CustomVideoPlayer.tsx`, `react-i18next`, `FaqList.tsx`, `breadcrumb.tsx`, `react`?**
+  _High betweenness centrality (0.121) - this node is a cross-community bridge._
 - **Should `constants/property.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
