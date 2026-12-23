@@ -1043,7 +1043,8 @@
       "moreFilters": "Ещё фильтры",
       "loadMore": "Показать ещё",
       "viewHome": "Смотреть",
-      "showing": "Показано {{shown}} из {{total}}"
+      "showing": "Показано {{shown}} из {{total}}",
+      "anyStatus": "Любой статус"
     }
   },
   "propertyDetail": {

@@ -5,10 +5,11 @@ import { Slider } from "@/components/ui/slider";
 import { ISTANBUL_DISTRICTS } from "@/constants/property";
 import { PropertyFilters as Filters } from "@/types/property";
 
-// The slim bar above the listings: city, layout (1+1 ... 5+), area and a price
-// range. The full filter list stays in the sidebar (a sheet on mobile).
+// The slim bar above the listings: status (ready, under construction,
+// off-plan), layout (1+1 ... 5+), area and a price range. The full filter list
+// stays in the sidebar (a sheet on mobile).
 
-const CITIES = [{ value: "istanbul", label: "Istanbul", labelAr: "إسطنبول" }];
+const STATUSES = ["ready", "under-construction", "off-plan"];
 const LAYOUTS = ["1+1", "2+1", "3+1", "4+1", "5+"];
 const POPULAR_AREAS = ["Sarıyer", "Beşiktaş", "Şişli", "Beyoğlu", "Kadıköy", "Üsküdar", "Beykoz", "Başakşehir"];
 const OTHER_AREAS = ISTANBUL_DISTRICTS.filter((d) => !POPULAR_AREAS.includes(d));
@@ -74,8 +75,8 @@ const QuickFilterBar = ({ filters, onChange }: Props) => {
   const { t, i18n } = useTranslation();
   const isAr = i18n.language === "ar";
 
-  const city = CITIES.find((c) => c.value === filters.city);
-  const cityLabel = city ? (isAr ? city.labelAr : city.label) : t("properties.quick.allCities");
+  const status = filters.constructionStatus && filters.constructionStatus !== "all" ? filters.constructionStatus : "";
+  const statusLabel = status ? t(`properties.statusValues.${status}`, status) : t("properties.quick.anyStatus");
   const layoutLabel = filters.layout ? (filters.layout === "5+" ? t("properties.quick.fivePlus") : filters.layout) : t("properties.quick.anyType");
   const areaLabel = filters.district || t("properties.quick.anyArea");
 
@@ -88,11 +89,11 @@ const QuickFilterBar = ({ filters, onChange }: Props) => {
 
   return (
     <div className="mx-auto mb-10 grid max-w-5xl grid-cols-2 gap-2 md:grid-cols-[1fr_1fr_1fr_1.4fr] md:gap-3" dir={isAr ? "rtl" : "ltr"}>
-      <Pill label={t("properties.quick.city")} value={cityLabel} active={!!filters.city} onClear={() => onChange({ city: "", district: "" })}>
-        <Option selected={!filters.city} onClick={() => onChange({ city: "", district: "" })}>{t("properties.quick.allCities")}</Option>
-        {CITIES.map((c) => (
-          <Option key={c.value} selected={filters.city === c.value} onClick={() => onChange({ city: c.value, district: "" })}>
-            {isAr ? c.labelAr : c.label}
+      <Pill label={t("properties.status")} value={statusLabel} active={!!status} onClear={() => onChange({ constructionStatus: "" })}>
+        <Option selected={!status} onClick={() => onChange({ constructionStatus: "" })}>{t("properties.quick.anyStatus")}</Option>
+        {STATUSES.map((s) => (
+          <Option key={s} selected={status === s} onClick={() => onChange({ constructionStatus: s })}>
+            {t(`properties.statusValues.${s}`, s)}
           </Option>
         ))}
       </Pill>

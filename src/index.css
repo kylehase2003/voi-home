@@ -706,3 +706,7 @@ All colors MUST be HSL.
 html.is-scrolling body * {
   pointer-events: none !important;
 }
+
+/* Horizontal scrollers without a visible scrollbar (e.g. the citizenship section bar). */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

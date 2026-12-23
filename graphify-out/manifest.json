@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "src/components/property/PropertyCardMinimal.tsx": {
-    "mtime": 1796422753.492607,
-    "seen": 1797204604.7502878,
-    "ast_hash": "5d36eea1e33e16dca067c388501d6be3",
+    "mtime": 1798017324.6046827,
+    "seen": 1798017375.847494,
+    "ast_hash": "def2c5588c508b4f8db109e1dadab6e3",
     "semantic_hash": ""
   },
   "src/components/property/PropertyFAQ.tsx": {
@@ -354,10 +354,10 @@
     "semantic_hash": "d444045f70c6cffcbaf4dd697a452397"
   },
   "src/components/property/PropertyFilters.tsx": {
-    "mtime": 1788791181.7168937,
-    "seen": 1788864608.828085,
-    "ast_hash": "2792500dd9bf2ea6f1bd2756bb291a1b",
-    "semantic_hash": "2792500dd9bf2ea6f1bd2756bb291a1b"
+    "mtime": 1797939921.8449478,
+    "seen": 1797940103.177969,
+    "ast_hash": "c8e4991854523160ac75ef185e4f4528",
+    "semantic_hash": ""
   },
   "src/components/property/PropertyOverview.tsx": {
     "mtime": 1788857659.5498657,
@@ -720,21 +720,21 @@
     "semantic_hash": "79957dd2606a43c7a94aca20d2ddc825"
   },
   "src/i18n/locales/ar.json": {
-    "mtime": 1797238107.6766603,
-    "seen": 1797238602.557039,
-    "ast_hash": "86ef667fffd02509aa8e5210b9c5ebf3",
+    "mtime": 1797939926.6699862,
+    "seen": 1797940103.178027,
+    "ast_hash": "21f3c894c081f251d4138a1c24e5beee",
     "semantic_hash": ""
   },
   "src/i18n/locales/en.json": {
-    "mtime": 1797238107.6752636,
-    "seen": 1797238602.5570402,
-    "ast_hash": "2a91d702ab924fa5156715942e9f9e89",
+    "mtime": 1797939926.6684844,
+    "seen": 1797940103.178028,
+    "ast_hash": "a513143858c01028fd013c714c4775df",
     "semantic_hash": ""
   },
   "src/i18n/locales/ru.json": {
-    "mtime": 1797238107.677837,
-    "seen": 1797238602.5570402,
-    "ast_hash": "02e62e5f542d7b2b5e843e57dff5dda7",
+    "mtime": 1797939926.6711776,
+    "seen": 1797940103.178028,
+    "ast_hash": "3395f0c846a8a76ec4c68ac6a63dbc67",
     "semantic_hash": ""
   },
   "src/integrations/supabase/client.ts": {
@@ -834,9 +834,9 @@
     "semantic_hash": ""
   },
   "src/pages/Properties.tsx": {
-    "mtime": 1796208895.0064335,
-    "seen": 1796404130.3457322,
-    "ast_hash": "7c4f88e78f8ece8e798cd669732cbafa",
+    "mtime": 1797939965.9611957,
+    "seen": 1797940103.178046,
+    "ast_hash": "a778ee3e8d4f191a520fbe41848266d2",
     "semantic_hash": ""
   },
   "src/pages/PropertiesMap.tsx": {
@@ -1770,9 +1770,9 @@
     "semantic_hash": ""
   },
   "src/components/property/QuickFilterBar.tsx": {
-    "mtime": 1796208895.0060873,
-    "seen": 1796404130.345665,
-    "ast_hash": "92f722d9d1fe7f854fc322ef6add3f15",
+    "mtime": 1797939921.845367,
+    "seen": 1797940103.177971,
+    "ast_hash": "653f9a457d729ca17341f8260560d31d",
     "semantic_hash": ""
   },
   "src/components/citizenship/CitizenshipBanner.tsx": {
@@ -1788,9 +1788,9 @@
     "semantic_hash": ""
   },
   "src/pages/TurkishCitizenship.tsx": {
-    "mtime": 1796423547.6578646,
-    "seen": 1797204604.7503629,
-    "ast_hash": "f0d83d03f56560b8c26e2ba5b47bf2ed",
+    "mtime": 1797939998.345249,
+    "seen": 1797940103.178051,
+    "ast_hash": "3519a8c6a838744dcade812174189cf8",
     "semantic_hash": ""
   },
   "src/assets/photos/about-galata.webp": {
@@ -1899,6 +1899,12 @@
     "mtime": 1797237931.0479364,
     "seen": 1797238602.557106,
     "ast_hash": "726b62a8ee03669e1b529ef1cfd2e005",
+    "semantic_hash": ""
+  },
+  "src/components/property/PropertyQuickView.tsx": {
+    "mtime": 1797939957.0570319,
+    "seen": 1797940103.177971,
+    "ast_hash": "c4765795a4fa5c20146a587601ea5d8c",
     "semantic_hash": ""
   },
   "package-lock.json": {

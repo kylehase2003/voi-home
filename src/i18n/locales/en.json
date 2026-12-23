@@ -1060,7 +1060,8 @@
       "moreFilters": "More filters",
       "loadMore": "Load more homes",
       "viewHome": "View home",
-      "showing": "Showing {{shown}} of {{total}} homes"
+      "showing": "Showing {{shown}} of {{total}} homes",
+      "anyStatus": "Any status"
     }
   },
   "propertyDetail": {

@@ -76,7 +76,8 @@ export const PropertyFilters = ({
   // Load districts when country or city changes
   useEffect(() => {
     const country = filters.country || "";
-    const city = filters.city || "";
+    // City choice was removed from the page; districts are Istanbul's.
+    const city = filters.city || "istanbul";
     if (country === 'turkiye' && city) {
       // For Turkey, load districts based on selected city
       const defaultDistricts = [...getDistrictsForCity('turkiye', city)];
@@ -131,24 +132,8 @@ export const PropertyFilters = ({
         </Select>
       </div>
 
-      {/* 2. City - Only show for Turkey */}
-      {filters.country === 'turkiye' && <div>
-          <label className={labelClass}>{t("properties.city")}</label>
-          <Select value={filters.city || ""} onValueChange={handleCityChange}>
-            <SelectTrigger className={inputClass}>
-              <SelectValue placeholder={t("hero.selectCity")} />
-            </SelectTrigger>
-            <SelectContent className={selectContentClass}>
-              <SelectItem value="all">{t("properties.allCities")}</SelectItem>
-              {getCityOptions().map(city => <SelectItem key={city.value} value={city.value}>
-                  {translateCity(city.value)}
-                </SelectItem>)}
-            </SelectContent>
-          </Select>
-        </div>}
-
       {/* 3. District/Area - Show when Turkey city is selected */}
-      {(filters.country === 'turkiye' && filters.city && filters.city !== 'all') && availableDistricts.length > 0 && <div>
+      {filters.country === 'turkiye' && availableDistricts.length > 0 && <div>
           <label className={labelClass}>{t("properties.district")}</label>
           <Select value={filters.district || ""} onValueChange={v => onFilterChange("district", v)}>
             <SelectTrigger className={inputClass}>

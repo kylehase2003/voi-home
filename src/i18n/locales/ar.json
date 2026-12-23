@@ -1034,7 +1034,8 @@
       "moreFilters": "عوامل تصفية إضافية",
       "loadMore": "عرض المزيد من المنازل",
       "viewHome": "عرض المنزل",
-      "showing": "المنازل المعروضة: {{shown}} من {{total}}"
+      "showing": "المنازل المعروضة: {{shown}} من {{total}}",
+      "anyStatus": "أي حالة"
     }
   },
   "propertyDetail": {
