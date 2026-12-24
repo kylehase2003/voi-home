@@ -1,17 +1,17 @@
 # Graph Report - voi home website  (2026-12-24)
 
 ## Corpus Check
-- 249 files · ~158,380 words
+- 249 files · ~158,381 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 13 file(s) not represented in the graph (top: (none) 5, .css 2, .lock 1)
 
 ## Summary
-- 1359 nodes · 3409 edges · 93 communities (72 shown, 21 thin omitted)
+- 1358 nodes · 3409 edges · 90 communities (70 shown, 20 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 12 edges (avg confidence: 0.83)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fa5c2d13`
+- Built from commit: `fb1a5714`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,10 +25,10 @@
 - hooks/use-toast.ts
 - services/index.ts
 - TurkishCitizenship.tsx
-- client.ts
+- MultiImageUpload.tsx
 - package.json
 - sidebar.tsx
-- LanguageTabs.tsx
+- context-menu.tsx
 - guides/index.ts
 - command.tsx
 - SEOHead.tsx
@@ -46,7 +46,7 @@
 - Project Setup Docs
 - Charts Data Visualization
 - cn
-- Partners.tsx
+- lucide-react
 - types.ts
 - Contact Reply Email Function
 - TypeScript Root Config
@@ -57,15 +57,15 @@
 - Header.tsx
 - navigation-menu.tsx
 - Build Scripts
-- MapPicker.tsx
+- react
 - RestoreHiddenOptions.tsx
 - Contact Email Function
 - Voi Home — Voice
 - PropertiesMap.tsx
 - Property
-- react-router-dom
-- pagination.tsx
 - Button
+- pagination.tsx
+- breadcrumb.tsx
 - CLAUDE.md
 - react-i18next
 - MagazineArchive.tsx
@@ -75,19 +75,19 @@
 - prerender.mjs
 - eslint.config.js
 - ErrorBoundary.tsx
-- utils.ts
+- input-otp.tsx
 - indexnow.mjs
-- dropdown-menu.tsx
+- DashboardOverview.tsx
 - Hero Villa - Luxury Modern Villa with Infinity Pool at Sunset
 - SEOHead.tsx
 - Faq.tsx
 - OG Preview Function
-- StatementSection.tsx
+- main.tsx
 - ShatterHero.tsx
 - Sitemap Edge Function
 - FaqList.tsx
 - useProperties.ts
-- avatar.tsx
+- resizable.tsx
 - Favicon Assets
 - Crawler Configuration
 - OG Social Share Image (Mr. Property Brand — Outdated)
@@ -96,14 +96,11 @@
 - Tailwind Configuration
 - Placeholder Image
 - Project README
-- generate-sitemap.ts
-- dialog.tsx
+- useIsMobile
 - 20261214120000_magazine_issues.sql
 - scroll-area.tsx
 - radio-group.tsx
 - class-variance-authority
-- faq/index.ts
-- PassportMock.tsx
 - YouTubeFacade.tsx
 
 ## God Nodes (most connected - your core abstractions)
@@ -123,21 +120,21 @@
   index.html → public/apple-touch-icon.png
 - `HTML Entry Point` --references--> `Voi Home Favicon 16x16`  [EXTRACTED]
   index.html → public/favicon-16x16.png
+- `CategoryConfig` --references--> `Property`  [EXTRACTED]
+  src/hooks/useCustomOptions.ts → src/types/property.ts
 - `PropertyCardProps` --references--> `Property`  [EXTRACTED]
   src/components/property/PropertyCard.tsx → src/types/property.ts
-- `PropertyCardMinimalProps` --references--> `Property`  [EXTRACTED]
-  src/components/property/PropertyCardMinimal.tsx → src/types/property.ts
-- `Props` --references--> `Property`  [EXTRACTED]
-  src/components/property/PropertyQuickView.tsx → src/types/property.ts
+- `Auth()` --calls--> `useAuth()`  [EXTRACTED]
+  src/pages/Auth.tsx → src/contexts/AuthContext.tsx
 
 ## Import Cycles
 - 2-file cycle: `src/components/dashboard/DashboardSidebar.tsx -> src/pages/dashboard/Dashboard.tsx -> src/components/dashboard/DashboardSidebar.tsx`
 
-## Communities (93 total, 21 thin omitted)
+## Communities (90 total, 20 thin omitted)
 
 ### Community 0 - "BlogsManagement.tsx"
-Cohesion: 0.15
-Nodes (23): @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities, sonner, ImageUpload(), ImageUploadProps, DialogHeader(), Label (+15 more)
+Cohesion: 0.14
+Nodes (29): @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities, sonner, ImageUpload(), ImageUploadProps, LanguageTabs(), DialogContent (+21 more)
 
 ### Community 1 - "dependencies"
 Cohesion: 0.03
@@ -145,47 +142,47 @@ Nodes (74): dependencies, class-variance-authority, clsx, cmdk, date-fns, @dnd-k
 
 ### Community 2 - "QuickFilterBar.tsx"
 Cohesion: 0.11
-Nodes (18): @radix-ui/react-popover, @radix-ui/react-slider, CustomVideoPlayerProps, PropertyFiltersProps, fmt(), LAYOUTS, Option(), OTHER_AREAS (+10 more)
+Nodes (17): @radix-ui/react-slider, CustomVideoPlayerProps, PropertyFiltersProps, fmt(), LAYOUTS, Option(), OTHER_AREAS, Pill() (+9 more)
 
 ### Community 3 - "App.tsx"
-Cohesion: 0.08
-Nodes (32): i18next, next-themes, react-dom, About, App(), Auth, BlogDetail, Blogs (+24 more)
+Cohesion: 0.06
+Nodes (42): next-themes, @supabase/supabase-js, zod, SitemapEntry, staticEntries, today, About, App() (+34 more)
 
 ### Community 4 - "StatsOverlay.tsx"
 Cohesion: 0.29
 Nodes (7): Stat, StatBand(), StatBandProps, Stat, StatsOverlay(), StatsOverlayProps, skipCountUp()
 
 ### Community 5 - "municipalities.ts"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (3): PhotoScrollerProps, MUNICIPALITIES, Municipality
 
 ### Community 6 - "hooks/use-toast.ts"
 Cohesion: 0.06
-Nodes (44): @radix-ui/react-toast, MobileCard(), MobileCardProps, MobileCardRow(), MobileCardRowProps, ResponsiveTable(), ResponsiveTableProps, PropertyCard() (+36 more)
+Nodes (49): @radix-ui/react-toast, MobileCard(), MobileCardProps, MobileCardRow(), MobileCardRowProps, ResponsiveTable(), ResponsiveTableProps, constructionStatusTranslations (+41 more)
 
 ### Community 7 - "services/index.ts"
 Cohesion: 0.12
 Nodes (12): ServiceCardProps, SERVICES_AR, SERVICES_EN, CONTENT, ServiceCategory, ServiceContent, ServiceDef, ServiceLang (+4 more)
 
 ### Community 8 - "TurkishCitizenship.tsx"
-Cohesion: 0.08
-Nodes (19): AFTER, BENEFITS, C, COST_ROWS, CostEstimator(), DOCUMENTS, ELIGIBILITY, FAQ (+11 more)
+Cohesion: 0.09
+Nodes (17): AFTER, BENEFITS, C, COST_ROWS, DOCUMENTS, ELIGIBILITY, FAQ, GUIDES (+9 more)
 
-### Community 9 - "client.ts"
-Cohesion: 0.18
-Nodes (9): MultiImageUpload(), MultiImageUploadProps, SortableImageProps, PartnerLogo, PartnerStrip(), FilterOption, FilterOptions, supabase (+1 more)
+### Community 9 - "MultiImageUpload.tsx"
+Cohesion: 0.38
+Nodes (4): MultiImageUpload(), MultiImageUploadProps, SortableImageProps, compressImage()
 
 ### Community 10 - "package.json"
 Cohesion: 0.06
-Nodes (31): name, private, type, version, autoprefixer, date-fns, embla-carousel-auto-scroll, eslint (+23 more)
+Nodes (35): name, private, type, version, autoprefixer, clsx, date-fns, embla-carousel-auto-scroll (+27 more)
 
 ### Community 11 - "sidebar.tsx"
-Cohesion: 0.07
-Nodes (51): zod, Voi Luxury Real Estate Logo (Auth Variant), CustomCursor(), DashboardSidebar(), DashboardSidebarProps, LanguageSwitcher(), MaintenanceCheck(), MaintenanceCheckProps (+43 more)
+Cohesion: 0.10
+Nodes (34): DashboardSidebar(), Badge(), badgeVariants, Separator, Sidebar, SidebarContent, SidebarContext, SidebarFooter (+26 more)
 
-### Community 12 - "LanguageTabs.tsx"
-Cohesion: 0.27
-Nodes (7): LanguageTabs(), LanguageTabsProps, MultiSelectCheckbox(), MultiSelectCheckboxProps, Badge(), BadgeProps, badgeVariants
+### Community 12 - "context-menu.tsx"
+Cohesion: 0.18
+Nodes (10): @radix-ui/react-context-menu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut() (+2 more)
 
 ### Community 13 - "guides/index.ts"
 Cohesion: 0.11
@@ -216,32 +213,32 @@ Cohesion: 0.12
 Nodes (15): compilerOptions, allowImportingTsExtensions, isolatedModules, lib, module, moduleDetection, moduleResolution, noEmit (+7 more)
 
 ### Community 20 - "PropertyDetail.tsx"
-Cohesion: 0.18
-Nodes (20): embla-carousel-react, FAQItem, PropertyFAQ(), Carousel, CarouselApi, CarouselContent, CarouselContext, CarouselContextProps (+12 more)
+Cohesion: 0.17
+Nodes (21): embla-carousel-react, NotFoundState(), FAQItem, PropertyFAQ(), Carousel, CarouselApi, CarouselContent, CarouselContext (+13 more)
 
 ### Community 21 - "Button"
-Cohesion: 0.16
-Nodes (20): ServicesIndex(), ServicesIndexProps, Footer(), DesignStudio(), ServiceCard(), ServicesCta(), ServicesCtaProps, findService() (+12 more)
+Cohesion: 0.17
+Nodes (19): ServicesIndex(), ServicesIndexProps, FaqTeaser(), DesignStudio(), ServiceCard(), ServicesCta(), ServicesCtaProps, findService() (+11 more)
 
 ### Community 22 - "PropertyMap.tsx"
-Cohesion: 0.22
-Nodes (13): react-leaflet, isValidCoordinate(), MapPositionSyncProps, matchesExpectedRegion(), normalizeLocationKey(), parseCoordinate(), parseCoordinatesFromUrl(), ParsedCoordinates (+5 more)
+Cohesion: 0.20
+Nodes (14): leaflet, react-leaflet, isValidCoordinate(), MapPositionSyncProps, matchesExpectedRegion(), normalizeLocationKey(), parseCoordinate(), parseCoordinatesFromUrl() (+6 more)
 
 ### Community 23 - "drawer.tsx"
 Cohesion: 0.22
 Nodes (7): vaul, DrawerContent, DrawerDescription, DrawerFooter(), DrawerHeader(), DrawerOverlay, DrawerTitle
 
 ### Community 24 - "PropertiesManagement.tsx"
-Cohesion: 0.09
-Nodes (30): DeletableSelect(), DeleteConfirmDialog(), RichTextEditor(), COUNTRIES, getCityForDistrict(), TURKIYE_CITIES, AffectedProperty, CATEGORY_CONFIGS (+22 more)
+Cohesion: 0.10
+Nodes (27): DeleteConfirmDialog(), RichTextEditor(), getCityForDistrict(), AffectedProperty, CATEGORY_CONFIGS, CategoryConfig, DEFAULT_OPTIONS, DeleteConfirmation (+19 more)
 
 ### Community 25 - "Form Components"
-Cohesion: 0.10
-Nodes (20): @radix-ui/react-label, @radix-ui/react-slot, react-hook-form, Breadcrumb, BreadcrumbEllipsis(), BreadcrumbItem, BreadcrumbLink, BreadcrumbList (+12 more)
+Cohesion: 0.19
+Nodes (12): @radix-ui/react-label, react-hook-form, FormControl, FormDescription, FormFieldContext, FormFieldContextValue, FormItem, FormItemContext (+4 more)
 
 ### Community 26 - "react"
-Cohesion: 0.28
-Nodes (10): react, DeletableSelectProps, FilterOption, PropertyFilters(), Checkbox, Input, SelectContent, SelectItem (+2 more)
+Cohesion: 0.16
+Nodes (16): @radix-ui/react-popover, DeletableSelect(), DeletableSelectProps, MultiSelectCheckbox(), MultiSelectCheckboxProps, FilterOption, PropertyFilters(), BadgeProps (+8 more)
 
 ### Community 27 - "Project Setup Docs"
 Cohesion: 0.17
@@ -252,12 +249,12 @@ Cohesion: 0.23
 Nodes (10): recharts, ChartConfig, ChartContainer, ChartContext, ChartContextProps, ChartLegendContent, ChartTooltipContent, getPayloadConfigFromPayload() (+2 more)
 
 ### Community 29 - "cn"
-Cohesion: 0.08
-Nodes (35): @radix-ui/react-context-menu, AlertDialogOverlay, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuRadioItem, ContextMenuSeparator (+27 more)
+Cohesion: 0.07
+Nodes (38): @radix-ui/react-avatar, @radix-ui/react-dropdown-menu, @radix-ui/react-hover-card, @radix-ui/react-menubar, @radix-ui/react-progress, AlertDialogOverlay, Avatar, AvatarFallback (+30 more)
 
-### Community 30 - "Partners.tsx"
-Cohesion: 0.11
-Nodes (18): dompurify, OptimizedImage, OptimizedImageProps, constructionStatusTranslations, locationTranslations, PropertyCardProps, propertyTypeTranslations, statusTranslations (+10 more)
+### Community 30 - "lucide-react"
+Cohesion: 0.13
+Nodes (14): dompurify, lucide-react, Testimonial, TestimonialBreak(), TestimonialBreakProps, NotFoundStateProps, constructionStatusTranslations, locationTranslations (+6 more)
 
 ### Community 31 - "types.ts"
 Cohesion: 0.18
@@ -272,7 +269,7 @@ Cohesion: 0.18
 Nodes (10): compilerOptions, allowJs, noImplicitAny, noUnusedLocals, noUnusedParameters, paths, skipLibCheck, strictNullChecks (+2 more)
 
 ### Community 34 - "DesignStudio.tsx"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (3): COPY, GROUPS, INTERIORS
 
 ### Community 35 - "RichTextEditor.tsx"
@@ -280,16 +277,16 @@ Cohesion: 0.29
 Nodes (6): @tiptap/extension-color, @tiptap/extension-text-style, @tiptap/react, @tiptap/starter-kit, colors, RichTextEditorProps
 
 ### Community 36 - "MagazineManagement.tsx"
-Cohesion: 0.19
-Nodes (19): AffectedProperty, DeleteConfirmDialogProps, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter(), AlertDialogHeader() (+11 more)
+Cohesion: 0.14
+Nodes (26): AffectedProperty, DeleteConfirmDialogProps, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter(), AlertDialogHeader() (+18 more)
 
 ### Community 37 - "constants/property.ts"
 Cohesion: 0.11
-Nodes (17): ALANYA_DISTRICTS, ANKARA_DISTRICTS, ANTALYA_DISTRICTS, BENEFIT_OPTIONS, BODRUM_DISTRICTS, BURSA_DISTRICTS, CONSTRUCTION_STATUSES, DEFAULT_FEATURES (+9 more)
+Nodes (16): ALANYA_DISTRICTS, ANKARA_DISTRICTS, ANTALYA_DISTRICTS, BENEFIT_OPTIONS, BODRUM_DISTRICTS, BURSA_DISTRICTS, CONSTRUCTION_STATUSES, DEFAULT_FEATURES (+8 more)
 
 ### Community 38 - "Header.tsx"
-Cohesion: 0.25
-Nodes (8): PassportMock(), AdvisorWideCard(), CitizenshipCard(), CitizenshipPhotoCard(), COPY, EnquiryFormCard(), Lang, useCopy()
+Cohesion: 0.20
+Nodes (9): PASSPORT_CREDIT, PassportMock(), AdvisorWideCard(), CitizenshipCard(), CitizenshipPhotoCard(), COPY, EnquiryFormCard(), Lang (+1 more)
 
 ### Community 39 - "navigation-menu.tsx"
 Cohesion: 0.25
@@ -299,9 +296,9 @@ Nodes (8): @radix-ui/react-navigation-menu, NavigationMenu, NavigationMenuConten
 Cohesion: 0.25
 Nodes (8): scripts, build, build:dev, dev, lint, prebuild, predev, preview
 
-### Community 41 - "MapPicker.tsx"
-Cohesion: 0.20
-Nodes (12): leaflet, open-location-code, @radix-ui/react-tabs, DEFAULT_CENTER, isFullPlusCode(), isValidPlusCode(), MapPicker(), MapPickerProps (+4 more)
+### Community 41 - "react"
+Cohesion: 0.11
+Nodes (19): react, LanguageTabsProps, DEFAULT_CENTER, isFullPlusCode(), isValidPlusCode(), MapPicker(), MapPickerProps, parsePlusCodeInput() (+11 more)
 
 ### Community 42 - "RestoreHiddenOptions.tsx"
 Cohesion: 0.38
@@ -316,32 +313,32 @@ Cohesion: 0.33
 Nodes (5): Arabic and Russian, Audiences, Mechanics, Principles, Voi Home — Voice
 
 ### Community 45 - "PropertiesMap.tsx"
-Cohesion: 0.17
-Nodes (11): @maplibre/maplibre-gl-leaflet, LoadingSpinner(), LoadingSpinnerProps, compactPrice(), FitBoundsProps, groupIcon(), MAP_STYLES, MapStyle (+3 more)
+Cohesion: 0.13
+Nodes (15): @maplibre/maplibre-gl-leaflet, OptimizedImage, OptimizedImageProps, LoadingSpinner(), LoadingSpinnerProps, CardGallery(), compactPrice(), FitBoundsProps (+7 more)
 
 ### Community 46 - "Property"
-Cohesion: 0.21
-Nodes (9): AreaDetails(), AreaDetailsProps, InvestmentReturns(), InvestmentReturnsProps, PropertyOverview(), PropertyOverviewProps, SortableRowProps, MarkerLayerProps (+1 more)
+Cohesion: 0.18
+Nodes (11): AreaDetails(), AreaDetailsProps, InvestmentReturns(), InvestmentReturnsProps, PropertyCardMinimalProps, PropertyOverview(), PropertyOverviewProps, Props (+3 more)
 
-### Community 47 - "react-router-dom"
-Cohesion: 0.31
-Nodes (9): react-router-dom, CitizenshipBanner(), PhotoScroller(), PropertyScrollShowcase(), FeaturedProperties(), TURKEY_FILTER, ShatterHero(), useProperties() (+1 more)
+### Community 47 - "Button"
+Cohesion: 0.17
+Nodes (19): react-helmet-async, react-router-dom, CitizenshipBanner(), PartnerLogo, PartnerStrip(), PhotoScroller(), PropertyScrollShowcase(), FeaturedProperties() (+11 more)
 
 ### Community 48 - "pagination.tsx"
-Cohesion: 0.15
-Nodes (13): react-day-picker, ButtonProps, buttonVariants, Calendar(), CalendarProps, Pagination(), PaginationContent, PaginationEllipsis() (+5 more)
+Cohesion: 0.20
+Nodes (9): ButtonProps, Pagination(), PaginationContent, PaginationEllipsis(), PaginationItem, PaginationLink(), PaginationLinkProps, PaginationNext() (+1 more)
 
-### Community 49 - "Button"
-Cohesion: 0.26
-Nodes (12): Header(), LanguageSwitcherProps, Button, DropdownMenuContent, DropdownMenuItem, SheetContent, SheetHeader(), SheetTitle (+4 more)
+### Community 49 - "breadcrumb.tsx"
+Cohesion: 0.22
+Nodes (8): @radix-ui/react-slot, Breadcrumb, BreadcrumbEllipsis(), BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator()
 
 ### Community 51 - "react-i18next"
-Cohesion: 0.08
-Nodes (26): react-i18next, AboutHero(), AboutHeroProps, FeatureRowProps, FounderProfileProps, ManifestoItem, ManifestoList(), ManifestoListProps (+18 more)
+Cohesion: 0.09
+Nodes (23): react-i18next, AboutHero(), AboutHeroProps, FeatureRowProps, FounderProfileProps, ManifestoItem, ManifestoList(), ManifestoListProps (+15 more)
 
 ### Community 52 - "MagazineArchive.tsx"
-Cohesion: 0.14
-Nodes (17): FALLBACK_ISSUE, issueLabel(), MagazineIssue, MagazineIssueInput, magazineTable(), useMagazineIssues(), Article, COPY (+9 more)
+Cohesion: 0.11
+Nodes (15): LanguageSwitcherProps, DropdownMenuContent, DropdownMenuItem, issueLabel(), Article, COPY, Folio(), Lang (+7 more)
 
 ### Community 53 - "Pill Picker Component"
 Cohesion: 0.50
@@ -367,45 +364,41 @@ Nodes (5): @eslint/js, eslint-plugin-react-hooks, eslint-plugin-react-refresh, g
 Cohesion: 0.22
 Nodes (3): ErrorBoundary, Props, State
 
-### Community 59 - "utils.ts"
-Cohesion: 0.08
-Nodes (17): clsx, input-otp, @radix-ui/react-hover-card, @radix-ui/react-progress, @radix-ui/react-tooltip, react-resizable-panels, tailwind-merge, HoverCardContent (+9 more)
+### Community 59 - "input-otp.tsx"
+Cohesion: 0.33
+Nodes (5): input-otp, InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot
 
 ### Community 60 - "indexnow.mjs"
 Cohesion: 0.22
 Nodes (9): changed, current, expectedSitemap, fileFor(), key, previous, removed, signature() (+1 more)
 
-### Community 61 - "dropdown-menu.tsx"
-Cohesion: 0.22
-Nodes (8): @radix-ui/react-dropdown-menu, DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut(), DropdownMenuSubContent, DropdownMenuSubTrigger
+### Community 61 - "DashboardOverview.tsx"
+Cohesion: 0.25
+Nodes (8): DashboardSidebarProps, DashboardTab, DashboardOverview(), DashboardOverviewProps, EMPTY_STATS, LOCALE_MAP, RecentActivity, Stats
 
 ### Community 63 - "SEOHead.tsx"
-Cohesion: 0.12
-Nodes (13): react-helmet-async, Voi Logo (White/Light Variant, PNG), Voi Logo (White Variant, PNG), TikTokIcon(), TikTokIconProps, MapSection(), absolute(), Crumb (+5 more)
+Cohesion: 0.13
+Nodes (13): Voi Logo (White/Light Variant, PNG), Voi Logo (White Variant, PNG), Footer(), TikTokIcon(), TikTokIconProps, MapSection(), absolute(), Crumb (+5 more)
 
 ### Community 64 - "Faq.tsx"
-Cohesion: 0.21
-Nodes (9): lucide-react, faqLang(), FaqList(), FaqTeaser(), TEASER_ITEMS, NotFoundState(), NotFoundStateProps, FAQ_SECTIONS (+1 more)
+Cohesion: 0.23
+Nodes (12): faqLang(), FaqList(), FaqListProps, LINK_LABEL, TEASER_ITEMS, FAQ_DISCLAIMER, FAQ_SECTIONS, FAQ_TEASER_NUMBERS (+4 more)
+
+### Community 67 - "ShatterHero.tsx"
+Cohesion: 0.13
+Nodes (7): gsap, ShatterHero(), SLOT(), TILES, FilterOption, FilterOptions, useFilterOptions()
 
 ### Community 69 - "FaqList.tsx"
-Cohesion: 0.33
-Nodes (7): @radix-ui/react-accordion, FaqListProps, LINK_LABEL, AccordionContent, AccordionItem, AccordionTrigger, FaqItem
+Cohesion: 0.32
+Nodes (7): @radix-ui/react-accordion, AccordionContent, AccordionItem, AccordionTrigger, CostEstimator(), fmtUsd(), TurkishCitizenship()
 
 ### Community 70 - "useProperties.ts"
 Cohesion: 0.42
 Nodes (7): getDistrictsForCity(), getCityAliases(), normalizeLocationText(), propertyMatchesCity(), FloorPlan, NearbyPlace, PaymentPlan
 
-### Community 71 - "avatar.tsx"
-Cohesion: 0.40
-Nodes (4): @radix-ui/react-avatar, Avatar, AvatarFallback, AvatarImage
-
-### Community 83 - "generate-sitemap.ts"
-Cohesion: 0.22
-Nodes (4): @supabase/supabase-js, SitemapEntry, staticEntries, today
-
-### Community 84 - "dialog.tsx"
-Cohesion: 0.60
-Nodes (4): PropertyQuickView(), DialogContent, DialogDescription, DialogTitle
+### Community 71 - "resizable.tsx"
+Cohesion: 0.50
+Nodes (3): react-resizable-panels, ResizableHandle(), ResizablePanelGroup()
 
 ### Community 87 - "scroll-area.tsx"
 Cohesion: 0.50
@@ -419,29 +412,25 @@ Nodes (3): @radix-ui/react-radio-group, RadioGroup, RadioGroupItem
 Cohesion: 0.29
 Nodes (8): class-variance-authority, @radix-ui/react-toggle, @radix-ui/react-toggle-group, ToggleGroup, ToggleGroupContext, ToggleGroupItem, Toggle, toggleVariants
 
-### Community 90 - "faq/index.ts"
-Cohesion: 0.40
-Nodes (4): FAQ_DISCLAIMER, FAQ_TEASER_NUMBERS, FaqLinkKind, FaqSection
-
 ## Knowledge Gaps
 - **31 isolated node(s):** `autoprefixer`, `embla-carousel-auto-scroll`, `eslint`, `@hookform/resolvers`, `mapbox-gl` (+26 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 565 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **21 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 563 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `BlogsManagement.tsx`, `QuickFilterBar.tsx`, `App.tsx`, `StatsOverlay.tsx`, `hooks/use-toast.ts`, `TurkishCitizenship.tsx`, `client.ts`, `package.json`, `sidebar.tsx`, `LanguageTabs.tsx`, `command.tsx`, `SEOHead.tsx`, `PropertyDetail.tsx`, `Button`, `PropertyMap.tsx`, `drawer.tsx`, `PropertiesManagement.tsx`, `Form Components`, `Charts Data Visualization`, `cn`, `Partners.tsx`, `DesignStudio.tsx`, `RichTextEditor.tsx`, `MagazineManagement.tsx`, `Header.tsx`, `navigation-menu.tsx`, `MapPicker.tsx`, `PropertiesMap.tsx`, `Property`, `react-router-dom`, `pagination.tsx`, `Button`, `react-i18next`, `MagazineArchive.tsx`, `ErrorBoundary.tsx`, `utils.ts`, `dropdown-menu.tsx`, `SEOHead.tsx`, `Faq.tsx`, `StatementSection.tsx`, `ShatterHero.tsx`, `FaqList.tsx`, `useProperties.ts`, `avatar.tsx`, `dialog.tsx`, `scroll-area.tsx`, `radio-group.tsx`, `class-variance-authority`, `YouTubeFacade.tsx`?**
-  _High betweenness centrality (0.164) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `BlogsManagement.tsx`, `QuickFilterBar.tsx`, `App.tsx`, `StatsOverlay.tsx`, `municipalities.ts`, `hooks/use-toast.ts`, `TurkishCitizenship.tsx`, `MultiImageUpload.tsx`, `package.json`, `sidebar.tsx`, `context-menu.tsx`, `command.tsx`, `SEOHead.tsx`, `PropertyDetail.tsx`, `Button`, `PropertyMap.tsx`, `drawer.tsx`, `PropertiesManagement.tsx`, `Form Components`, `react`, `Charts Data Visualization`, `cn`, `lucide-react`, `DesignStudio.tsx`, `RichTextEditor.tsx`, `MagazineManagement.tsx`, `Header.tsx`, `navigation-menu.tsx`, `PropertiesMap.tsx`, `Property`, `Button`, `pagination.tsx`, `breadcrumb.tsx`, `react-i18next`, `MagazineArchive.tsx`, `ErrorBoundary.tsx`, `input-otp.tsx`, `DashboardOverview.tsx`, `SEOHead.tsx`, `Faq.tsx`, `ShatterHero.tsx`, `FaqList.tsx`, `useProperties.ts`, `useIsMobile`, `scroll-area.tsx`, `radio-group.tsx`, `class-variance-authority`, `YouTubeFacade.tsx`?**
+  _High betweenness centrality (0.180) - this node is a cross-community bridge._
 - **What connects `autoprefixer`, `embla-carousel-auto-scroll`, `eslint` to the rest of the system?**
   _31 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `BlogsManagement.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.14583333333333334 - nodes in this community are weakly interconnected._
-- **Why does `lucide-react` connect `Faq.tsx` to `BlogsManagement.tsx`, `QuickFilterBar.tsx`, `hooks/use-toast.ts`, `services/index.ts`, `TurkishCitizenship.tsx`, `client.ts`, `package.json`, `sidebar.tsx`, `LanguageTabs.tsx`, `command.tsx`, `SEOHead.tsx`, `PropertyDetail.tsx`, `Button`, `PropertyMap.tsx`, `PropertiesManagement.tsx`, `Form Components`, `react`, `cn`, `Partners.tsx`, `DesignStudio.tsx`, `RichTextEditor.tsx`, `MagazineManagement.tsx`, `Header.tsx`, `navigation-menu.tsx`, `MapPicker.tsx`, `RestoreHiddenOptions.tsx`, `PropertiesMap.tsx`, `Property`, `react-router-dom`, `pagination.tsx`, `Button`, `react-i18next`, `MagazineArchive.tsx`, `ErrorBoundary.tsx`, `utils.ts`, `dropdown-menu.tsx`, `SEOHead.tsx`, `ShatterHero.tsx`, `FaqList.tsx`, `dialog.tsx`, `radio-group.tsx`, `YouTubeFacade.tsx`?**
-  _High betweenness centrality (0.119) - this node is a cross-community bridge._
+  _Cohesion score 0.1406423034330011 - nodes in this community are weakly interconnected._
+- **Why does `lucide-react` connect `lucide-react` to `BlogsManagement.tsx`, `QuickFilterBar.tsx`, `App.tsx`, `municipalities.ts`, `hooks/use-toast.ts`, `services/index.ts`, `TurkishCitizenship.tsx`, `MultiImageUpload.tsx`, `package.json`, `sidebar.tsx`, `context-menu.tsx`, `command.tsx`, `SEOHead.tsx`, `PropertyDetail.tsx`, `Button`, `PropertyMap.tsx`, `PropertiesManagement.tsx`, `react`, `cn`, `DesignStudio.tsx`, `RichTextEditor.tsx`, `MagazineManagement.tsx`, `Header.tsx`, `navigation-menu.tsx`, `react`, `RestoreHiddenOptions.tsx`, `PropertiesMap.tsx`, `Property`, `Button`, `pagination.tsx`, `breadcrumb.tsx`, `react-i18next`, `MagazineArchive.tsx`, `ErrorBoundary.tsx`, `input-otp.tsx`, `DashboardOverview.tsx`, `SEOHead.tsx`, `Faq.tsx`, `ShatterHero.tsx`, `FaqList.tsx`, `resizable.tsx`, `radio-group.tsx`, `YouTubeFacade.tsx`?**
+  _High betweenness centrality (0.122) - this node is a cross-community bridge._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.02702702702702703 - nodes in this community are weakly interconnected._
-- **Why does `cn()` connect `cn` to `BlogsManagement.tsx`, `QuickFilterBar.tsx`, `hooks/use-toast.ts`, `sidebar.tsx`, `LanguageTabs.tsx`, `command.tsx`, `PropertyDetail.tsx`, `drawer.tsx`, `PropertiesManagement.tsx`, `Form Components`, `react`, `Charts Data Visualization`, `Partners.tsx`, `MagazineManagement.tsx`, `navigation-menu.tsx`, `MapPicker.tsx`, `pagination.tsx`, `Button`, `react-i18next`, `utils.ts`, `dropdown-menu.tsx`, `FaqList.tsx`, `avatar.tsx`, `dialog.tsx`, `scroll-area.tsx`, `radio-group.tsx`, `class-variance-authority`?**
-  _High betweenness centrality (0.108) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `BlogsManagement.tsx`, `QuickFilterBar.tsx`, `hooks/use-toast.ts`, `sidebar.tsx`, `context-menu.tsx`, `command.tsx`, `PropertyDetail.tsx`, `drawer.tsx`, `PropertiesManagement.tsx`, `Form Components`, `react`, `Charts Data Visualization`, `lucide-react`, `MagazineManagement.tsx`, `navigation-menu.tsx`, `react`, `PropertiesMap.tsx`, `Button`, `pagination.tsx`, `breadcrumb.tsx`, `react-i18next`, `MagazineArchive.tsx`, `input-otp.tsx`, `FaqList.tsx`, `resizable.tsx`, `scroll-area.tsx`, `radio-group.tsx`, `class-variance-authority`?**
+  _High betweenness centrality (0.118) - this node is a cross-community bridge._
 - **Should `QuickFilterBar.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.11 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11462450592885376 - nodes in this community are weakly interconnected._

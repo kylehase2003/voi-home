@@ -1914,15 +1914,9 @@
     "semantic_hash": ""
   },
   "src/components/services/DesignStudio.tsx": {
-    "mtime": 1798125405.9192004,
-    "seen": 1798125412.016725,
-    "ast_hash": "8a859fff2ecca768aa365fd52eb838be",
-    "semantic_hash": ""
-  },
-  "src/assets/photos/services/designer-abdulwahab-sharif.webp": {
-    "mtime": 1798124668.8606586,
-    "seen": 1798124811.165395,
-    "ast_hash": "b67ec8117b5e16b6046f175fa2d9e6df",
+    "mtime": 1798128061.530942,
+    "seen": 1798128102.798333,
+    "ast_hash": "ce6a86cf106dfa8c4e902ba7f92131c0",
     "semantic_hash": ""
   },
   "src/assets/photos/services/pearl-villa/p03.webp": {
@@ -2040,9 +2034,9 @@
     "semantic_hash": ""
   },
   "src/assets/team/abdulwahab.webp": {
-    "mtime": 1798127272.9559023,
-    "seen": 1798127563.68158,
-    "ast_hash": "24719f64ce1587bf3994c1f0023b0471",
+    "mtime": 1798128061.515783,
+    "seen": 1798128102.798506,
+    "ast_hash": "8fd9496fb0ee444d88cd5952d58f1af1",
     "semantic_hash": ""
   },
   "package-lock.json": {
