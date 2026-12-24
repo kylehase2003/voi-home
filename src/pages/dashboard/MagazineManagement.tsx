@@ -174,7 +174,7 @@ const MagazineManagement = () => {
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Magazine</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Every issue uses the same magazine layout. Pick the cover, the cover lines, two journal articles and up to three homes.
-            The newest published issue is what visitors see at /magazine.
+            Visitors see every published issue at /magazine, with the newest one on top.
           </p>
         </div>
         <Button onClick={openNew} disabled={tableMissing} className="w-full sm:w-auto">

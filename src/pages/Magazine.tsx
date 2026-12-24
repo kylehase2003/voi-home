@@ -37,8 +37,8 @@ import rooftopsPhoto from "@/assets/photos/about-rooftops.webp";
 //
 // Every issue uses this layout. What goes in it (cover, cover lines, editor's
 // note, the two journal articles, the homes) comes from the magazine_issues
-// table, edited in the dashboard. /magazine shows the newest published issue;
-// /magazine/issue-01 etc. show a specific one.
+// table, edited in the dashboard. /magazine is the archive of every issue
+// (MagazineArchive.tsx); /magazine/issue-01 etc. show a specific one.
 
 const PAPER = "#EFE6E1";
 const INK = "#1D1B18";
@@ -174,10 +174,9 @@ const Magazine = () => {
   const { issueSlug } = useParams();
   const { issues, loading } = useMagazineIssues();
   if (loading) return <div className="min-h-screen" style={{ background: PAPER }}><Header /></div>;
-  const published = issues.filter((i) => i.is_published);
-  const issue = issueSlug ? issues.find((i) => i.slug === issueSlug) : published[0] || issues[0];
+  const issue = issues.find((i) => i.slug === issueSlug);
   if (!issue) return <Navigate to="/magazine" replace />;
-  return <MagazineIssueView key={issue.slug} issue={issue} issues={issues} canonicalPath={issueSlug ? `/magazine/${issue.slug}` : "/magazine"} />;
+  return <MagazineIssueView key={issue.slug} issue={issue} issues={issues} canonicalPath={`/magazine/${issue.slug}`} />;
 };
 
 const MagazineIssueView = ({ issue, issues, canonicalPath }: { issue: MagazineIssue; issues: MagazineIssue[]; canonicalPath: string }) => {
@@ -287,7 +286,7 @@ const MagazineIssueView = ({ issue, issues, canonicalPath }: { issue: MagazineIs
                   <ChevronDown className="h-3.5 w-3.5" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="min-w-[240px] rounded-none border-[#1D1B18]/15 bg-[#EFE6E1] p-1 text-[#1D1B18]">
-                  <div className="px-3 pb-2 pt-2 text-[10px] uppercase tracking-[2px] text-[#1D1B18]/55">{c.allIssues}</div>
+                  <DropdownMenuItem onSelect={() => navigate("/magazine")} className="cursor-pointer rounded-none px-3 pb-2 pt-2 text-[10px] uppercase tracking-[2px] text-[#1D1B18]/55 focus:bg-[#1D1B18]/[0.06]">{c.allIssues} →</DropdownMenuItem>
                   {issues.map((i) => (
                     <DropdownMenuItem
                       key={i.slug}
@@ -303,7 +302,7 @@ const MagazineIssueView = ({ issue, issues, canonicalPath }: { issue: MagazineIs
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <span>{issueName}</span>
+              <Link to="/magazine" className="hover:text-burgundy">{issueName}</Link>
             )}
             <span>
               {city}
@@ -670,7 +669,7 @@ const MagazineIssueView = ({ issue, issues, canonicalPath }: { issue: MagazineIs
             <div className="mx-auto max-w-7xl border-t border-white/15 px-6 pb-8 pt-14 md:px-12">
               <div className="flex items-baseline justify-between">
                 <h3 className={`text-2xl italic ${serif}`}>{others.every((i) => i.number < issue.number) ? c.pastIssues : c.otherIssues}</h3>
-                <span className="text-[10px] uppercase tracking-[2px] text-white/50">{c.allIssues}: {issues.length}</span>
+                <Link to="/magazine" className="text-[10px] uppercase tracking-[2px] text-white/50 hover:text-white">{c.allIssues}: {issues.length}</Link>
               </div>
               <div className="mt-8 flex gap-6 overflow-x-auto pb-4 md:gap-8">
                 {others.map((i) => (

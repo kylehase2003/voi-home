@@ -1306,7 +1306,8 @@
     "bed_one": "{{count}} bed",
     "bed_other": "{{count}} beds",
     "bath_one": "{{count}} bath",
-    "bath_other": "{{count}} baths"
+    "bath_other": "{{count}} baths",
+    "from": "from"
   },
   "seo": {
     "h1": {

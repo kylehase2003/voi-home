@@ -223,8 +223,9 @@ const PropertyCardMinimal = ({ property, animationDelay = 0, hoverSpecs = false,
         )}
 
         {property.property_type && (
-          <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium uppercase tracking-[1px] whitespace-nowrap">
-            {getTranslatedPropertyType(property.property_type)}
+          <div className={`absolute top-4 left-4 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md text-white text-[11px] font-medium uppercase tracking-[1px] whitespace-nowrap truncate transition-opacity duration-300 ${quickView ? "max-w-[calc(100%-9.5rem)] md:max-w-[calc(100%-2rem)] md:group-hover:opacity-0" : "max-w-[calc(100%-2rem)]"}`}>
+            {/* Cards show the main type only; the full list is on the property page. */}
+            {getTranslatedPropertyType(property.property_type.split(",")[0])}
           </div>
         )}
 

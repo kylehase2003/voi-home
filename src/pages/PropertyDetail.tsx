@@ -27,6 +27,8 @@ import PropertyFAQ from "@/components/property/PropertyFAQ";
 import { supabase } from "@/integrations/supabase/client";
 import type { Property } from "@/types/property";
 
+const SHOW_RESIDENCES = false;
+
 const PropertyDetail = () => {
   const { slug } = useParams();
   const { property, loading } = useProperty(slug);
@@ -503,10 +505,31 @@ const PropertyDetail = () => {
                 </RevealOnScroll>
               )}
 
-              {property.floor_plans && property.floor_plans.length > 0 && (
+              {/* Residences and prices: hidden for now (data kept in floor_plans). Set SHOW_RESIDENCES to bring it back. */}
+              {SHOW_RESIDENCES && property.floor_plans && property.floor_plans.length > 0 && (
                 <RevealOnScroll>
                   <section className="py-8 md:py-10 border-t border-border">
                     <h2 className={`text-xl md:text-2xl mb-6 text-foreground ${font}`}>{t("propertyDetail.apartmentTypesAndPrices")}</h2>
+                    {property.floor_plans.every((plan) => !plan.image_url) ? (
+                      // Types entered without plan images: a plain list of type, price and size.
+                      <div className="border-t border-border">
+                        {property.floor_plans.map((plan, idx) => {
+                          const priceMax = (plan as { price_max?: string }).price_max;
+                          const areaMax = (plan as { area_max?: string }).area_max;
+                          const price = plan.subtitle
+                            ? priceMax && priceMax !== plan.subtitle ? `$${plan.subtitle} – $${priceMax}` : `${priceMax ? "" : t("common.from", "from") + " "}$${plan.subtitle}`
+                            : "";
+                          const area = plan.area ? (areaMax && areaMax !== plan.area ? `${plan.area} – ${areaMax} m²` : `${plan.area} m²`) : "";
+                          return (
+                            <div key={idx} className="grid grid-cols-[1fr_auto] sm:grid-cols-[1.2fr_1fr_1fr] items-baseline gap-x-6 gap-y-1 py-4 border-b border-border">
+                              <p className={`text-base text-foreground ${font}`}>{plan.title}</p>
+                              <p className="text-sm text-muted-foreground text-end sm:text-start">{area}</p>
+                              <p className="col-span-2 sm:col-span-1 text-sm font-medium text-foreground sm:text-end">{price}</p>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8">
                       {property.floor_plans.map((plan, idx) => {
                         const priceMin = plan.subtitle;
@@ -531,6 +554,7 @@ const PropertyDetail = () => {
                         );
                       })}
                     </div>
+                    )}
                   </section>
                 </RevealOnScroll>
               )}

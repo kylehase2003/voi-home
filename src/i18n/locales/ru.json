@@ -1293,7 +1293,8 @@
     "bath_one": "{{count}} ванная",
     "bath_few": "{{count}} ванные",
     "bath_many": "{{count}} ванных",
-    "bath_other": "{{count}} ванной"
+    "bath_other": "{{count}} ванной",
+    "from": "от"
   },
   "seo": {
     "h1": {

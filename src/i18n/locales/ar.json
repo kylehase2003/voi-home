@@ -1332,7 +1332,8 @@
     "bath_two": "حمّامان",
     "bath_few": "{{count}} حمّامات",
     "bath_many": "{{count}} حمّاماً",
-    "bath_other": "{{count}} حمّام"
+    "bath_other": "{{count}} حمّام",
+    "from": "ابتداءً من"
   },
   "seo": {
     "h1": {
