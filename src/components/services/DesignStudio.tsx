@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
 import RevealOnScroll from "@/components/RevealOnScroll";
-import portrait from "@/assets/photos/services/designer-abdulwahab-sharif.webp";
+import portrait from "@/assets/team/abdulwahab.webp";
 import pv03 from "@/assets/photos/services/pearl-villa/p03.webp";
 import pv07 from "@/assets/photos/services/pearl-villa/p07.webp";
 import pv11 from "@/assets/photos/services/pearl-villa/p11.webp";
@@ -106,7 +106,7 @@ const DesignStudio = () => {
       <section className="px-6 pb-14 md:pb-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
           <RevealOnScroll>
-            <img src={portrait} alt={c.name} loading="lazy" className="aspect-[4/5] w-full max-w-sm rounded-[28px] object-cover md:max-w-none" />
+            <img src={portrait} alt={c.name} loading="lazy" className="aspect-[4/5] w-full max-w-sm rounded-[28px] object-cover object-[62%_center] md:max-w-none" />
           </RevealOnScroll>
           <RevealOnScroll delay={100}>
             <div className="mb-4 text-xs font-medium uppercase tracking-[1.5px] text-muted-foreground">{c.tag}</div>
