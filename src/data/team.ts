@@ -7,6 +7,7 @@
 
 import hakamPhoto from "@/assets/team/hakam.webp";
 import lujainPhoto from "@/assets/team/lujain.webp";
+import abdulwahabPhoto from "@/assets/team/abdulwahab.webp";
 
 export type TeamLang = "en" | "ar" | "ru";
 
@@ -18,14 +19,6 @@ export interface TeamMember {
   role: Partial<Record<TeamLang, string>> & { en: string };
   bio: Partial<Record<TeamLang, string>> & { en: string };
 }
-
-const placeholder = (n: number): TeamMember => ({
-  name: `Team member ${String(n).padStart(2, "0")}`,
-  role: { en: "Role" },
-  bio: {
-    en: "Two or three sentences on who they are: their background, what they look after for our clients, and what they notice that others miss.",
-  },
-});
 
 export const TEAM: TeamMember[] = [
   {
@@ -50,6 +43,15 @@ export const TEAM: TeamMember[] = [
       ru: "Луджейн сопровождает клиентов от первого короткого списка до ключей: организует просмотры, обходит улицы вокруг каждого дома и следит, чтобы ни один вопрос не остался без ответа.",
     },
   },
-  placeholder(3),
-  placeholder(4),
+  {
+    name: "Abdulwahab Sharif",
+    localName: { ar: "عبد الوهاب شريف", ru: "Абдулвахаб Шариф" },
+    photo: abdulwahabPhoto,
+    role: { en: "Interior Designer", ar: "مصمم داخلي", ru: "Дизайнер интерьеров" },
+    bio: {
+      en: "Abdulwahab leads our interior design and 3D work. Based in Turkey, he designs homes, offices and shops, and has delivered projects in Egypt and Saudi Arabia. He takes a property from a bare shell to a finished concept, with photoreal renders clients can see before anything is built or bought.",
+      ar: "يقود عبد الوهاب أعمال التصميم الداخلي والتصميم ثلاثي الأبعاد لدينا. يعمل في تركيا على تصميم المنازل والمكاتب والمحلات، ونفّذ مشاريع في مصر والسعودية. ينقل العقار من هيكل فارغ إلى تصور متكامل، مع صور واقعية يراها العميل قبل البناء أو الشراء.",
+      ru: "Абдулвахаб руководит нашими проектами дизайна интерьеров и 3D-визуализации. Он работает в Турции над домами, офисами и магазинами, а также реализовал проекты в Египте и Саудовской Аравии. Он проводит объект от голых стен до готовой концепции с фотореалистичными рендерами ещё до начала работ и покупок.",
+    },
+  },
 ];
