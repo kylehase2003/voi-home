@@ -1464,9 +1464,9 @@
     "semantic_hash": ""
   },
   "src/data/team.ts": {
-    "mtime": 1790943609.2553685,
-    "seen": 1790943615.3445618,
-    "ast_hash": "02748e3d1e04252dc8f6dd0bbe430b47",
+    "mtime": 1798127272.972798,
+    "seen": 1798127563.6814458,
+    "ast_hash": "7b21739adcf8d4afea1f40acc270c1a4",
     "semantic_hash": ""
   },
   "src/assets/team/hakam.webp": {
@@ -2037,6 +2037,12 @@
     "mtime": 1798125381.9044335,
     "seen": 1798125412.016895,
     "ast_hash": "c36b5f3c9f4b9a52107231bcf9a67501",
+    "semantic_hash": ""
+  },
+  "src/assets/team/abdulwahab.webp": {
+    "mtime": 1798127272.9559023,
+    "seen": 1798127563.68158,
+    "ast_hash": "24719f64ce1587bf3994c1f0023b0471",
     "semantic_hash": ""
   },
   "package-lock.json": {
