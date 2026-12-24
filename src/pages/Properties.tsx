@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { Fragment, useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Header from "@/components/Header";
@@ -14,6 +14,16 @@ import { PropertyFilters } from "@/components/property/PropertyFilters";
 import LoadingSpinner from "@/components/property/LoadingSpinner";
 import QuickFilterBar from "@/components/property/QuickFilterBar";
 import CitizenshipBanner from "@/components/citizenship/CitizenshipBanner";
+import { AdvisorWideCard, CitizenshipCard, CitizenshipPhotoCard, EnquiryFormCard } from "@/components/property/ListingPromoCards";
+
+// Cards placed between the listings: after how many homes, and how wide.
+// The grid packs densely, so a wide card never leaves a hole in its row.
+const PROMO_SLOTS = [
+  { after: 3, span: "", Card: CitizenshipCard },
+  { after: 9, span: "sm:col-span-2", Card: EnquiryFormCard },
+  { after: 16, span: "sm:col-span-2 lg:col-span-3", Card: AdvisorWideCard },
+  { after: 22, span: "", Card: CitizenshipPhotoCard },
+];
 import SEOHead from "@/components/SEOHead";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
@@ -271,12 +281,22 @@ const Properties = () => {
                   <p className="mb-6 text-sm text-muted-foreground">
                     {t('properties.quick.showing', { shown: visibleProperties.length, total: properties.length })}
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
-                    {visibleProperties.map((property, index) => (
-                      <RevealOnScroll key={property.id} delay={(index % BATCH) * 40}>
-                        <PropertyCardMinimal property={property} quickView />
-                      </RevealOnScroll>
-                    ))}
+                  <div className="grid grid-flow-row-dense grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+                    {visibleProperties.map((property, index) => {
+                      const promo = PROMO_SLOTS.find((s) => s.after === index + 1 && index + 1 < visibleProperties.length);
+                      return (
+                        <Fragment key={property.id}>
+                          <RevealOnScroll delay={(index % BATCH) * 40}>
+                            <PropertyCardMinimal property={property} quickView />
+                          </RevealOnScroll>
+                          {promo && (
+                            <RevealOnScroll className={`h-full ${promo.span}`}>
+                              <promo.Card />
+                            </RevealOnScroll>
+                          )}
+                        </Fragment>
+                      );
+                    })}
                   </div>
                   {visibleCount < properties.length && (
                     <div className="mt-14 flex justify-center">
