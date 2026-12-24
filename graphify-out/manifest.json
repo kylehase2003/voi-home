@@ -66,15 +66,15 @@
     "semantic_hash": ""
   },
   "src/components/Footer.tsx": {
-    "mtime": 1796208894.8603172,
-    "seen": 1796404130.3456252,
-    "ast_hash": "78f36f4c6942ebce1124f4213bbe46b0",
+    "mtime": 1798125199.5987997,
+    "seen": 1798125412.016685,
+    "ast_hash": "504e51143b0ca35b44325d3bc279567f",
     "semantic_hash": ""
   },
   "src/components/Header.tsx": {
-    "mtime": 1797204493.0949016,
-    "seen": 1797204604.750242,
-    "ast_hash": "d578db08d40f5ff25be2f1dd13907a78",
+    "mtime": 1798125199.5968027,
+    "seen": 1798125412.016686,
+    "ast_hash": "ac4b7f5727aea551758d5581a035c153",
     "semantic_hash": ""
   },
   "src/components/LanguageSwitcher.tsx": {
@@ -1074,10 +1074,10 @@
     "semantic_hash": "6e77b75a6830c994d9fcac6baae5e712"
   },
   "src/assets/logo-auth-new.png": {
-    "mtime": 1786054074.205233,
-    "seen": 1788864608.828156,
-    "ast_hash": "c8ce2121ce098d903bdeb18978216c8f",
-    "semantic_hash": "c8ce2121ce098d903bdeb18978216c8f"
+    "mtime": 1798125202.6129813,
+    "seen": 1798125412.0168588,
+    "ast_hash": "aa054f63849fff5673ea54d20e325159",
+    "semantic_hash": ""
   },
   "src/assets/logo-new.png": {
     "mtime": 1788791181.7140315,
@@ -1506,9 +1506,9 @@
     "semantic_hash": ""
   },
   "src/assets/logo-horizontal.png": {
-    "mtime": 1794319352.6119754,
-    "seen": 1794319522.866403,
-    "ast_hash": "123cc2bd2118c2f0652db9fa57883fa3",
+    "mtime": 1798125199.5897112,
+    "seen": 1798125412.01686,
+    "ast_hash": "8f997a51ba6734be1f4d8777355551e6",
     "semantic_hash": ""
   },
   "src/components/services/ServiceCard.tsx": {
@@ -1782,9 +1782,9 @@
     "semantic_hash": ""
   },
   "src/pages/TurkishCitizenship.tsx": {
-    "mtime": 1798124755.2373006,
-    "seen": 1798124811.165292,
-    "ast_hash": "eeb7bcf8a4eb6a468a5a7fdd28af20d8",
+    "mtime": 1798125360.6876996,
+    "seen": 1798125412.016808,
+    "ast_hash": "db97940fe4d3c12bad4eedb45d594343",
     "semantic_hash": ""
   },
   "src/assets/photos/about-galata.webp": {
@@ -1914,9 +1914,9 @@
     "semantic_hash": ""
   },
   "src/components/services/DesignStudio.tsx": {
-    "mtime": 1798124731.979778,
-    "seen": 1798124811.165214,
-    "ast_hash": "e588af039625c8f766e995fe2db1c0d8",
+    "mtime": 1798125405.9192004,
+    "seen": 1798125412.016725,
+    "ast_hash": "8a859fff2ecca768aa365fd52eb838be",
     "semantic_hash": ""
   },
   "src/assets/photos/services/designer-abdulwahab-sharif.webp": {
@@ -1985,10 +1985,58 @@
     "ast_hash": "7ef7e430083cfa81b7e4f8024986e02b",
     "semantic_hash": ""
   },
-  "src/assets/photos/services/pearl-villa/p34.webp": {
-    "mtime": 1798124685.1417367,
-    "seen": 1798124811.1654038,
-    "ast_hash": "4367d75466760a4f7c6443ae55f97ca3",
+  "src/assets/photos/services/pearl-villa/int26.webp": {
+    "mtime": 1798125381.353152,
+    "seen": 1798125412.01689,
+    "ast_hash": "fbc1b431d7ba3ba157e79744f9be2df6",
+    "semantic_hash": ""
+  },
+  "src/assets/photos/services/pearl-villa/int27.webp": {
+    "mtime": 1798125381.4207957,
+    "seen": 1798125412.0168908,
+    "ast_hash": "36f96dde4d1b390a513d6c313ac0deaa",
+    "semantic_hash": ""
+  },
+  "src/assets/photos/services/pearl-villa/int28.webp": {
+    "mtime": 1798125381.4861174,
+    "seen": 1798125412.016892,
+    "ast_hash": "396f8b05e895ea8b6cb2bc93818c5950",
+    "semantic_hash": ""
+  },
+  "src/assets/photos/services/pearl-villa/int29.webp": {
+    "mtime": 1798125381.550717,
+    "seen": 1798125412.016892,
+    "ast_hash": "f2ad9863ea7b474119208bdec740d1ca",
+    "semantic_hash": ""
+  },
+  "src/assets/photos/services/pearl-villa/int30.webp": {
+    "mtime": 1798125381.6197855,
+    "seen": 1798125412.016893,
+    "ast_hash": "d6f3fa99da32434c24ae5d240584f96d",
+    "semantic_hash": ""
+  },
+  "src/assets/photos/services/pearl-villa/int31.webp": {
+    "mtime": 1798125381.692803,
+    "seen": 1798125412.016893,
+    "ast_hash": "15c35e25689446de83bd5c08b21d4dc5",
+    "semantic_hash": ""
+  },
+  "src/assets/photos/services/pearl-villa/int33.webp": {
+    "mtime": 1798125381.7610319,
+    "seen": 1798125412.0168939,
+    "ast_hash": "d6f3fa99da32434c24ae5d240584f96d",
+    "semantic_hash": ""
+  },
+  "src/assets/photos/services/pearl-villa/int34.webp": {
+    "mtime": 1798125381.8332574,
+    "seen": 1798125412.0168939,
+    "ast_hash": "311d5fd033689d6226ab2c45678ec7ad",
+    "semantic_hash": ""
+  },
+  "src/assets/photos/services/pearl-villa/int35.webp": {
+    "mtime": 1798125381.9044335,
+    "seen": 1798125412.016895,
+    "ast_hash": "c36b5f3c9f4b9a52107231bcf9a67501",
     "semantic_hash": ""
   },
   "package-lock.json": {
