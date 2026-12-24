@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "src/App.tsx": {
-    "mtime": 1797237953.7465508,
-    "seen": 1797238602.556938,
-    "ast_hash": "ba0a2cd785addccc1ce9d6bea3534afb",
+    "mtime": 1798123382.853362,
+    "seen": 1798123408.9045,
+    "ast_hash": "fd1c77e75a27c3b65981f49d724a4105",
     "semantic_hash": ""
   },
   "src/components/BlogCardMinimal.tsx": {
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "src/components/property/PropertyCardMinimal.tsx": {
-    "mtime": 1798017324.6046827,
-    "seen": 1798017375.847494,
-    "ast_hash": "def2c5588c508b4f8db109e1dadab6e3",
+    "mtime": 1798122102.3220596,
+    "seen": 1798123083.851462,
+    "ast_hash": "b7f4a01e28f444557eb5834bab21bbc3",
     "semantic_hash": ""
   },
   "src/components/property/PropertyFAQ.tsx": {
@@ -720,21 +720,21 @@
     "semantic_hash": "79957dd2606a43c7a94aca20d2ddc825"
   },
   "src/i18n/locales/ar.json": {
-    "mtime": 1797939926.6699862,
-    "seen": 1797940103.178027,
-    "ast_hash": "21f3c894c081f251d4138a1c24e5beee",
+    "mtime": 1798121315.693031,
+    "seen": 1798123083.8515189,
+    "ast_hash": "4559a6081531df86cd38da7475d4c3bd",
     "semantic_hash": ""
   },
   "src/i18n/locales/en.json": {
-    "mtime": 1797939926.6684844,
-    "seen": 1797940103.178028,
-    "ast_hash": "a513143858c01028fd013c714c4775df",
+    "mtime": 1798121315.6922615,
+    "seen": 1798123083.85152,
+    "ast_hash": "78f11cee018811322dbd2aebbf7d6ed7",
     "semantic_hash": ""
   },
   "src/i18n/locales/ru.json": {
-    "mtime": 1797939926.6711776,
-    "seen": 1797940103.178028,
-    "ast_hash": "3395f0c846a8a76ec4c68ac6a63dbc67",
+    "mtime": 1798121315.6935775,
+    "seen": 1798123083.85152,
+    "ast_hash": "148a066382bd55ed3bc539f656838501",
     "semantic_hash": ""
   },
   "src/integrations/supabase/client.ts": {
@@ -846,9 +846,9 @@
     "semantic_hash": ""
   },
   "src/pages/PropertyDetail.tsx": {
-    "mtime": 1795309875.0115426,
-    "seen": 1795310168.507966,
-    "ast_hash": "b7f2e4b6734365c49e5bb2e3c56b93a8",
+    "mtime": 1798123195.6688035,
+    "seen": 1798123201.050299,
+    "ast_hash": "2ef2965a4d34748946b60b330c65e2bb",
     "semantic_hash": ""
   },
   "src/pages/Team.tsx": {
@@ -1878,9 +1878,9 @@
     "semantic_hash": ""
   },
   "src/pages/Magazine.tsx": {
-    "mtime": 1797238028.2110326,
-    "seen": 1797238602.557056,
-    "ast_hash": "bc0005c372c9a01706e488b16e61535c",
+    "mtime": 1798123382.8538747,
+    "seen": 1798123408.904604,
+    "ast_hash": "681cfefd80a211b58852469945bf3042",
     "semantic_hash": ""
   },
   "src/lib/magazine.ts": {
@@ -1890,9 +1890,9 @@
     "semantic_hash": ""
   },
   "src/pages/dashboard/MagazineManagement.tsx": {
-    "mtime": 1797238107.6644015,
-    "seen": 1797238602.557067,
-    "ast_hash": "ea9d48fcefda1edf4e2c63cb72bc5acd",
+    "mtime": 1798123382.8542252,
+    "seen": 1798123408.904615,
+    "ast_hash": "78e594c696442f2fa6228d5596784deb",
     "semantic_hash": ""
   },
   "supabase/migrations/20261214120000_magazine_issues.sql": {
@@ -1905,6 +1905,12 @@
     "mtime": 1797939957.0570319,
     "seen": 1797940103.177971,
     "ast_hash": "c4765795a4fa5c20146a587601ea5d8c",
+    "semantic_hash": ""
+  },
+  "src/pages/MagazineArchive.tsx": {
+    "mtime": 1798123528.75585,
+    "seen": 1798123602.200313,
+    "ast_hash": "ed51a12df547435a15de1be9c4131356",
     "semantic_hash": ""
   },
   "package-lock.json": {
