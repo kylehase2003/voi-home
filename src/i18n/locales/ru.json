@@ -1044,7 +1044,8 @@
       "loadMore": "Показать ещё",
       "viewHome": "Смотреть",
       "showing": "Показано {{shown}} из {{total}}",
-      "anyStatus": "Любой статус"
+      "anyStatus": "Любой статус",
+      "citizenship": "Подходит для гражданства"
     }
   },
   "propertyDetail": {

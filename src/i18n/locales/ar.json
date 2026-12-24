@@ -1035,7 +1035,8 @@
       "loadMore": "عرض المزيد من المنازل",
       "viewHome": "عرض المنزل",
       "showing": "المنازل المعروضة: {{shown}} من {{total}}",
-      "anyStatus": "أي حالة"
+      "anyStatus": "أي حالة",
+      "citizenship": "مناسب للجنسية"
     }
   },
   "propertyDetail": {

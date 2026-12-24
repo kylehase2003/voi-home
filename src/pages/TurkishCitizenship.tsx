@@ -1,10 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import {
-  ArrowRight, BadgeCheck, Building2, Check, FileSearch, Globe2, GraduationCap, Home, KeyRound, MessageCircle,
-  Plane, Scale, ShieldCheck, TrendingUp, Users, X,
-} from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, Check, FileSearch, Globe2, GraduationCap, Home, KeyRound, MessageCircle, Plane, Scale, ShieldCheck, TrendingUp, Users, X, Phone, Mail, ArrowLeft } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
@@ -324,7 +321,7 @@ const TurkishCitizenship = () => {
   const serif = isAr ? "font-arabic" : "font-serif";
   const tag = "mb-4 text-xs font-medium uppercase tracking-[1.8px] text-muted-foreground";
   const h2 = `text-3xl md:text-[44px] leading-[1.1] tracking-[-1.2px] text-foreground ${serif}`;
-  const section = "scroll-mt-20 px-6 py-20 md:py-28";
+  const section = "scroll-mt-28 px-6 py-20 md:py-28";
   const consultHref = whatsappLink(l(C.whatsappMsg));
 
   // Swap the site header for the section bar once the hero is out of view,
@@ -389,6 +386,24 @@ const TurkishCitizenship = () => {
           pastHero ? "translate-y-0" : "-translate-y-full"
         }`}
       >
+        {/* Contact strip: phone, WhatsApp, email and the way back to the main site, always one tap away. */}
+        <div className="border-b border-white/10 bg-burgundy">
+          <div className="mx-auto flex h-8 max-w-7xl items-center gap-5 px-4 text-[12px] text-white/90 md:px-8" dir="ltr">
+            <a href="tel:+905527971000" className="inline-flex items-center gap-1.5 hover:text-white">
+              <Phone className="h-3 w-3" />+90 552 797 10 00
+            </a>
+            <a href={consultHref} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 hover:text-white sm:inline-flex">
+              <MessageCircle className="h-3 w-3" />WhatsApp
+            </a>
+            <a href="mailto:info@voi-home.com" className="hidden items-center gap-1.5 hover:text-white sm:inline-flex">
+              <Mail className="h-3 w-3" />info@voi-home.com
+            </a>
+            <Link to="/" className="ms-auto inline-flex items-center gap-1.5 hover:text-white">
+              <ArrowLeft className="h-3 w-3" />
+              {isAr ? "الموقع الرئيسي" : "Main site"}
+            </Link>
+          </div>
+        </div>
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 md:px-8">
           <Link to="/" className="shrink-0" aria-label="Voi Home">
             <img src={logo} alt="Voi" className="h-7 w-auto brightness-0 invert" />
@@ -455,6 +470,14 @@ const TurkishCitizenship = () => {
               >
                 {l(C.ctaCosts)}
                 <ArrowRight className="h-4 w-4 rotate-90" />
+              </a>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/80" dir="ltr">
+              <a href="tel:+905527971000" className="inline-flex items-center gap-2 hover:text-white">
+                <Phone className="h-4 w-4" />+90 552 797 10 00
+              </a>
+              <a href="mailto:info@voi-home.com" className="inline-flex items-center gap-2 hover:text-white">
+                <Mail className="h-4 w-4" />info@voi-home.com
               </a>
             </div>
           </div>

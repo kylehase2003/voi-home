@@ -1061,7 +1061,8 @@
       "loadMore": "Load more homes",
       "viewHome": "View home",
       "showing": "Showing {{shown}} of {{total}} homes",
-      "anyStatus": "Any status"
+      "anyStatus": "Any status",
+      "citizenship": "Suitable for citizenship"
     }
   },
   "propertyDetail": {

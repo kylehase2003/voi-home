@@ -7,6 +7,7 @@ import SEOHead, { ORG_ID, SITE_URL } from "@/components/SEOHead";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import ServiceCard from "@/components/services/ServiceCard";
 import ServicesCta from "@/components/services/ServicesCta";
+import DesignStudio from "@/components/services/DesignStudio";
 import CitizenshipBanner from "@/components/citizenship/CitizenshipBanner";
 import { Button } from "@/components/ui/button";
 import { SERVICES, findService, getServiceContent } from "@/data/services";
@@ -207,6 +208,9 @@ const ServiceDetail = () => {
             </div>
           </section>
         )}
+
+        {/* The designer and his recent work - interior design only */}
+        {service.slug === "interior-design" && <DesignStudio />}
 
         {/* Why Voi */}
         <section className="px-6 py-14 md:py-20 bg-evergreen text-[#E6E2DA]">

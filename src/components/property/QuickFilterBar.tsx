@@ -76,7 +76,13 @@ const QuickFilterBar = ({ filters, onChange }: Props) => {
   const isAr = i18n.language === "ar";
 
   const status = filters.constructionStatus && filters.constructionStatus !== "all" ? filters.constructionStatus : "";
-  const statusLabel = status ? t(`properties.statusValues.${status}`, status) : t("properties.quick.anyStatus");
+  // "Suitable for citizenship" sits in the Status pill too; it sets the Citizenship Eligible benefit.
+  const CITIZENSHIP = "Citizenship Eligible";
+  const citizenship = !!filters.benefits?.includes(CITIZENSHIP);
+  const citizenshipLabel = t("properties.quick.citizenship", "Suitable for citizenship");
+  const statusLabel =
+    [status && t(`properties.statusValues.${status}`, status), citizenship && citizenshipLabel].filter(Boolean).join(" · ") ||
+    t("properties.quick.anyStatus");
   const layoutLabel = filters.layout ? (filters.layout === "5+" ? t("properties.quick.fivePlus") : filters.layout) : t("properties.quick.anyType");
   const areaLabel = filters.district || t("properties.quick.anyArea");
 
@@ -89,13 +95,25 @@ const QuickFilterBar = ({ filters, onChange }: Props) => {
 
   return (
     <div className="mx-auto mb-10 grid max-w-5xl grid-cols-2 gap-2 md:grid-cols-[1fr_1fr_1fr_1.4fr] md:gap-3" dir={isAr ? "rtl" : "ltr"}>
-      <Pill label={t("properties.status")} value={statusLabel} active={!!status} onClear={() => onChange({ constructionStatus: "" })}>
-        <Option selected={!status} onClick={() => onChange({ constructionStatus: "" })}>{t("properties.quick.anyStatus")}</Option>
+      <Pill
+        label={t("properties.status")}
+        value={statusLabel}
+        active={!!status || citizenship}
+        onClear={() => onChange({ constructionStatus: "", benefit: "", benefits: [] })}
+      >
+        <Option selected={!status && !citizenship} onClick={() => onChange({ constructionStatus: "", benefit: "", benefits: [] })}>{t("properties.quick.anyStatus")}</Option>
         {STATUSES.map((s) => (
           <Option key={s} selected={status === s} onClick={() => onChange({ constructionStatus: s })}>
             {t(`properties.statusValues.${s}`, s)}
           </Option>
         ))}
+        <div className="mx-3 my-1.5 h-px bg-border" />
+        <Option
+          selected={citizenship}
+          onClick={() => onChange(citizenship ? { benefit: "", benefits: [] } : { benefit: CITIZENSHIP, benefits: [CITIZENSHIP] })}
+        >
+          {citizenshipLabel}
+        </Option>
       </Pill>
 
       <Pill label={t("properties.quick.type")} value={layoutLabel} active={!!filters.layout} onClear={() => onChange({ layout: "" })}>
