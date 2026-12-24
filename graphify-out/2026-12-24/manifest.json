@@ -834,9 +834,9 @@
     "semantic_hash": ""
   },
   "src/pages/Properties.tsx": {
-    "mtime": 1797939965.9611957,
-    "seen": 1797940103.178046,
-    "ast_hash": "a778ee3e8d4f191a520fbe41848266d2",
+    "mtime": 1798124104.0648367,
+    "seen": 1798124161.341674,
+    "ast_hash": "782fd2cab8899d3201053bbb7ea7deda",
     "semantic_hash": ""
   },
   "src/pages/PropertiesMap.tsx": {
@@ -1905,6 +1905,12 @@
     "mtime": 1798123528.75585,
     "seen": 1798123602.200313,
     "ast_hash": "ed51a12df547435a15de1be9c4131356",
+    "semantic_hash": ""
+  },
+  "src/components/property/ListingPromoCards.tsx": {
+    "mtime": 1798124087.3409054,
+    "seen": 1798124161.341595,
+    "ast_hash": "e8d80d963351ac5282e8d80578b1b63f",
     "semantic_hash": ""
   },
   "package-lock.json": {
