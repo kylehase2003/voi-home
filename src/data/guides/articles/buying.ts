@@ -2,7 +2,7 @@ import type { Guide } from "../types";
 // Photos: Unsplash (free to use under the Unsplash License).
 import imgFacade from "@/assets/photos/guides/buy-rooftops.webp";
 import imgPera from "@/assets/photos/guides/residence-facades.webp";
-import imgBrick from "@/assets/photos/guides/tapu-signing.webp";
+import imgBrick from "@/assets/photos/scroller-hillside-homes.webp";
 import imgTower from "@/assets/photos/guides/offplan-construction.webp";
 
 export const residencePermit: Guide = {
