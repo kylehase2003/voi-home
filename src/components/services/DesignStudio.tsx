@@ -13,11 +13,19 @@ import pv17 from "@/assets/photos/services/pearl-villa/p17.webp";
 import pv19 from "@/assets/photos/services/pearl-villa/p19.webp";
 import pv20 from "@/assets/photos/services/pearl-villa/p20.webp";
 import pv22 from "@/assets/photos/services/pearl-villa/p22.webp";
-import pv34 from "@/assets/photos/services/pearl-villa/p34.webp";
+import in26 from "@/assets/photos/services/pearl-villa/int26.webp";
+import in27 from "@/assets/photos/services/pearl-villa/int27.webp";
+import in28 from "@/assets/photos/services/pearl-villa/int28.webp";
+import in29 from "@/assets/photos/services/pearl-villa/int29.webp";
+import in30 from "@/assets/photos/services/pearl-villa/int30.webp";
+import in31 from "@/assets/photos/services/pearl-villa/int31.webp";
+import in33 from "@/assets/photos/services/pearl-villa/int33.webp";
+import in34 from "@/assets/photos/services/pearl-villa/int34.webp";
+import in35 from "@/assets/photos/services/pearl-villa/int35.webp";
 
 // Interior design page only: the designer we work with, Abdulwahab Sharif,
 // and his recent project, Pearl Villa (exterior design and 3D renders, from
-// his presentation "PEARL VILLA, Step 03"). Shows that Voi can offer 3D design
+// his presentation "PEARL VILLA, Step 03"), including the interiors. Shows that Voi can offer 3D design
 // and photoreal renders as well as interiors.
 
 const COPY = {
@@ -33,8 +41,8 @@ const COPY = {
     workTitle: "Pearl Villa",
     workLead: "Facade design and 3D renders for a private villa: stone, timber and planted courtyards, studied from the street, the roof and the garden.",
     groups: ["The facade", "Roof, terrace and courtyard", "Garden, entrance and stone"],
-    studyTag: "Interior study",
-    studyText: "Early massing model of the interior, used to test light and volume before materials are chosen.",
+    interiorsTitle: "The interiors",
+    interiorsLead: "Inside the villa: double-height rooms, a glazed courtyard at its heart and daylight filtered through tall timber screens.",
     close: "Close",
   },
   ar: {
@@ -49,8 +57,8 @@ const COPY = {
     workTitle: "فيلا اللؤلؤة",
     workLead: "تصميم الواجهات وصور ثلاثية الأبعاد لفيلا خاصة: حجر وخشب وأفنية مزروعة، من الشارع والسطح والحديقة.",
     groups: ["الواجهة", "السطح والتراس والفناء", "الحديقة والمدخل والحجر"],
-    studyTag: "دراسة داخلية",
-    studyText: "نموذج أولي للفراغ الداخلي لاختبار الضوء والحجم قبل اختيار المواد.",
+    interiorsTitle: "التصميم الداخلي",
+    interiorsLead: "من داخل الفيلا: غرف بارتفاع مزدوج، وفناء زجاجي في قلبها، وضوء النهار يتسلل عبر ستائر خشبية طويلة.",
     close: "إغلاق",
   },
   ru: {
@@ -65,11 +73,13 @@ const COPY = {
     workTitle: "Pearl Villa",
     workLead: "Дизайн фасада и 3D-рендеры частной виллы: камень, дерево и зелёные дворики, с улицы, с крыши и из сада.",
     groups: ["Фасад", "Крыша, терраса и дворик", "Сад, вход и камень"],
-    studyTag: "Интерьерный этюд",
-    studyText: "Ранняя объёмная модель интерьера для проверки света и пространства до выбора материалов.",
+    interiorsTitle: "Интерьеры",
+    interiorsLead: "Внутри виллы: комнаты двойной высоты, застеклённый дворик в центре и дневной свет сквозь высокие деревянные экраны.",
     close: "Закрыть",
   },
 };
+
+const INTERIORS = [in31, in30, in35, in26, in27, in29, in33, in28, in34];
 
 const GROUPS = [
   [pv03, pv07],
@@ -144,13 +154,21 @@ const DesignStudio = () => {
             </div>
           ))}
 
-          <RevealOnScroll className="mt-10 grid items-center gap-6 md:mt-14 md:grid-cols-[1fr_1fr] md:gap-12">
-            <Shot src={pv34} className="aspect-[4/3] w-full" />
-            <div>
-              <div className="mb-3 text-xs font-medium uppercase tracking-[1.5px] text-muted-foreground">{c.studyTag}</div>
-              <p className={`text-2xl leading-snug text-foreground ${serif}`}>{c.studyText}</p>
+          {/* 04 The interiors */}
+          <div className="mt-10 md:mt-14">
+            <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-foreground/15 pb-3">
+              <span className="font-mono text-xs text-burgundy">04</span>
+              <h3 className={`text-2xl text-foreground ${serif}`}>{c.interiorsTitle}</h3>
+              <p className="w-full text-sm text-muted-foreground md:ms-auto md:w-auto md:max-w-md md:text-end">{c.interiorsLead}</p>
             </div>
-          </RevealOnScroll>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+              {INTERIORS.map((src, i) => (
+                <RevealOnScroll key={src} delay={(i % 4) * 60} className={i === 8 ? "col-span-2 md:col-span-4" : ""}>
+                  <Shot src={src} className={i === 8 ? "aspect-[16/9] w-full md:aspect-[21/9]" : "aspect-[3/4] w-full"} />
+                </RevealOnScroll>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

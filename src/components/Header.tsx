@@ -52,7 +52,7 @@ const Header = () => {
           style={{ fontFamily: GENERAL_SANS }}
         >
           <Link to="/" className="flex items-center shrink-0">
-            <img src={logo} alt="Voi Home, Luxury Real Estate" className="h-10 md:h-11 w-auto" width={170} height={44} />
+            <img src={logo} alt="Voi Home, Luxury Real Estate" className="h-10 md:h-11 w-auto" width={130} height={44} />
           </Link>
 
           {/* Desktop links - absolutely centered on the header, independent
@@ -114,7 +114,7 @@ const Header = () => {
         </SheetHeader>
         <div className="flex flex-col h-full" style={{ fontFamily: GENERAL_SANS }}>
           <div className="px-6 pt-10 pb-6 border-b border-white/10">
-            <img src={logo} alt="Voi Home, Luxury Real Estate" className="h-10 w-auto" width={155} height={40} />
+            <img src={logo} alt="Voi Home, Luxury Real Estate" className="h-10 w-auto" width={118} height={40} />
           </div>
 
           <nav className="flex-1 px-6 py-6 space-y-1 overflow-y-auto">

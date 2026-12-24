@@ -12,7 +12,7 @@ const Footer = () => {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
           <div className="lg:col-span-2">
-            <img src={logo} alt="Voi Home, Luxury Real Estate" className="h-12 w-auto mb-4" width={186} height={48} />
+            <img src={logo} alt="Voi Home, Luxury Real Estate" className="h-12 w-auto mb-4" width={142} height={48} />
             <p className="text-sm text-primary-foreground/80 leading-relaxed mb-4">{t("footer.description")}</p>
 
             <div className="flex gap-1">
